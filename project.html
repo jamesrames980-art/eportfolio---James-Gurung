@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watering from below: APSC 169 design project | James Gurung</title>
+<meta name="description" content="Underground clay pipe irrigation for Okanagan farms in drought. APSC 169 team design project at UBC Okanagan, from 27 ideas to three prototypes.">
+<meta name="theme-color" content="#2f2a25">
+<link rel="preload" href="fonts/archivo-black.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#problem">Skip to the project</a>
+
+<aside class="gauge" aria-hidden="true" data-max="700" data-marks="200:Plough,300:Pipe:pipe,600:Frost:frost">
+  <div class="gauge__read"><b>0</b><span>mm deep</span></div>
+  <div class="gauge__scale"><div class="gauge__needle"></div></div>
+  <div class="gauge__unit">DEPTH MM</div>
+</aside>
+
+<main>
+  <header class="surface" data-from="0" data-to="0">
+    <div class="site-head">
+      <a class="site-head__name" href="index.html">James Gurung</a>
+      <nav aria-label="Site">
+        <a href="index.html">About me</a>
+        <a href="project.html" aria-current="page">Project</a>
+        <a href="reflection.html">Reflection</a>
+      </nav>
+    </div>
+    <div class="surface__body">
+      <h1>Watering from below</h1>
+      <p class="surface__need">Okanagan farms lose crops when drought cuts their water. Our team designed buried clay pipes that let dry soil pull water to the roots, and stop when the soil is wet.</p>
+      <p class="surface__meta">APSC 169 design project · Team 3 · UBC Okanagan · Fall 2026</p>
+    </div>
+  </header>
+  <div class="groundline" aria-hidden="true">
+    <svg viewBox="0 0 1200 42" preserveAspectRatio="none"><path d="M0 42 L0 30 C80 26 140 33 220 29 S380 24 460 31 S640 34 720 27 S900 25 980 32 S1120 30 1200 27 L1200 42Z" fill="#2f2a25"/><g stroke="#2f2a25" stroke-width="3" fill="none"><path d="M180 30 l-4 12"/><path d="M520 31 l6 11"/><path d="M860 28 l-3 14"/><path d="M1080 30 l5 12"/></g></svg>
+    <a class="ghost-pipe" href="#pipe"><span>Pipe at 300 mm</span><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#c9673a" stroke-width="5" opacity=".75"/><circle cx="23" cy="23" r="16" fill="#1a120c" opacity=".8"/><path d="M8 27h30a16 16 0 0 1-30 0z" fill="#55cde9" opacity=".8"/></svg></a>
+    <a class="dig" href="#problem"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Dig down: the log runs from the surface to 700 mm</a>
+  </div>
+
+  <!-- 0 to 80 mm: the problem -->
+  <section class="stratum s-topsoil" id="problem" data-from="0" data-to="80" aria-labelledby="h-problem">
+    <div class="log" aria-hidden="true"><span class="log__depth">0–80 mm</span><span class="log__name">Topsoil</span><span class="log__munsell">Munsell 10YR 2/1</span></div>
+    <div class="body">
+      <h2 id="h-problem">The problem</h2>
+      <p class="lede">The Okanagan is semi-arid. Summers are getting hotter and drier, and when water authorities restrict use, farms feel it first. In August 2026, B.C. growers let part of their crops die for lack of water. <cite style="font-style:normal;color:var(--soil-dim);font-size:.9rem">CBC, 2026</cite></p>
+      <ul class="facts">
+        <li><b class="num">54%</b><span>of the Okanagan's water goes to irrigation, and demand is forecast to grow. <cite>Neilsen et al., 2018</cite></span></li>
+        <li><b class="num">+2.1 °C</b><span>rise in Kelowna's average growing-season temperature over 50 years. <cite>Hewer &amp; Gough, 2021</cite></span></li>
+        <li><b class="num">−27 mm</b><span>of growing-season rain Kelowna could lose by the 2050s, from a 241 mm average. <cite>Hewer &amp; Gough, 2021</cite></span></li>
+      </ul>
+      <h3>What growers use now</h3>
+      <p>Sprinklers water on a timer whether the soil needs it or not. Drip lines run at one fixed rate. Smart irrigation and hydroponics work but cost too much for most farms. Nothing on the market was cheap, scalable and water-efficient at once.</p>
+      <h3>Our need statement</h3>
+      <p>The Okanagan needs a reliable, water-efficient way to keep fresh produce growing, especially during the drought season.</p>
+      <h3>Design requirements</h3>
+      <ol class="reqs">
+        <li>Supports crop production during drought</li>
+        <li>Meets food safety and sanitation rules for produce</li>
+        <li>Lasts at least 5 years</li>
+        <li>Safe to operate</li>
+        <li>Survives the full range of Okanagan weather</li>
+        <li>Logistically feasible for farms</li>
+      </ol>
+      <dl class="loghead" style="margin-top:2.5rem">
+        <div><dt>Client</dt><dd>Okanagan fresh-produce growers</dd></div>
+        <div><dt>Team</dt><dd>Trevor McFarlane, Santi Gevido, Kai Toor, James Gurung, Jay Dabholkar</dd></div>
+        <div><dt>Result</dt><dd>Underground clay piping, first in every weighting scenario we tested</dd></div>
+        <div><dt>Status</dt><dd>Three prototypes built; pilot rows planned</dd></div>
+        <div><dt>My part</dt><dd>Problem statement, risk assessment, implementation team. <a href="#my-role">Full list</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 80 to 200 mm: ideas -->
+  <section class="stratum s-plough" id="ideas-section" data-from="80" data-to="170" aria-labelledby="h-ideas">
+    <div class="log" aria-hidden="true"><span class="log__depth">80–170 mm</span><span class="log__name">Plough zone</span><span class="log__munsell">Munsell 10YR 3/2</span></div>
+    <div class="body">
+      <h2 id="h-ideas">Turning the soil: 27 ideas</h2>
+      <p class="lede">Our early notes leaned toward a modular smart farm with aquaponics. Before committing, we forced ourselves to generate options.</p>
+      <p>We ran three rounds of C-Sketch: each of us drew an idea in 3 minutes, then passed the sheet on for the next person to change. No talking, only drawing. A brainstorming session followed, where we could ask how each idea would work. That gave us 25 ideas, and two more came later.</p>
+      <div class="strip" tabindex="0" role="region" aria-label="C-Sketch and brainstorming sketches, scroll sideways">
+        <figure class="tag"><img class="dark" src="img/sketch-aquaponics.jpg" alt="Sketch of a fish tank piping water up to a raised planter of crops" width="917" height="505" loading="lazy"><figcaption><b>S-01</b>Aquaponics. Fish waste feeds the plants and the plants clean the water. The idea we started out favouring.</figcaption></figure>
+        <figure class="tag"><img class="dark" src="img/sketch-moisture-sensor.jpg" alt="Sketch of a moisture sensor in soil sending signals to a farmhouse" width="1000" height="453" loading="lazy"><figcaption><b>S-02</b>Wireless soil moisture sensor reporting to the farmhouse. C-Sketch round 1.</figcaption></figure>
+        <figure class="tag"><img class="dark" src="img/sketch-cone.jpg" alt="Sketch of a cone around a plant stem with a moisture sensor and thermometer" width="1000" height="518" loading="lazy"><figcaption><b>S-03</b>A cone that funnels water to the stem. Teammates added moisture and pH sensors during brainstorming.</figcaption></figure>
+        <figure class="tag"><img src="img/sketch-rain-basin.jpg" alt="Sketch of a funnel basin catching rain with a hose watering crops" width="1000" height="519" loading="lazy"><figcaption><b>S-04</b>Rain collection basin. Failed screening: drought removes the rain it needs.</figcaption></figure>
+        <figure class="tag"><img class="dark" src="img/sketch-raised-bed.jpg" alt="Sketch of a raised bed hanging over a water reservoir with roots reaching down" width="1000" height="574" loading="lazy"><figcaption><b>S-05</b>Sub-irrigated raised bed. Water wicks up from a reservoir below. Made the top 3.</figcaption></figure>
+        <figure class="tag"><img src="img/sketch-clay-pipe-first.jpg" alt="Sketch of a water channel running below a row of plants" width="1000" height="613" loading="lazy"><figcaption><b>S-06</b>The first sketch of water running under the root zone, from C-Sketch round 3. It became our final design.</figcaption></figure>
+        <figure class="tag"><img src="img/sketch-floating-farm.jpg" alt="Sketch of a farm platform floating on a lake" width="1000" height="377" loading="lazy"><figcaption><b>S-07</b>Floating farm on the lake. Failed: it does not support crops through drought.</figcaption></figure>
+        <figure class="tag"><img class="dark" src="img/sketch-trailer.jpg" alt="Sketch of a trailer with grow lights pulled by a truck" width="1000" height="301" loading="lazy"><figcaption><b>S-08</b>Mobile growing trailer for emergencies. Failed: not practical for farms.</figcaption></figure>
+        <figure class="tag"><img src="img/sketch-fertilizer.jpg" alt="Sketch of fertilizer spray turning small carrots into large carrots" width="1000" height="406" loading="lazy"><figcaption><b>S-09</b>Fertilizer spray. Failed: it does not save water.</figcaption></figure>
+        <figure class="tag"><img src="img/sketch-ash-cover.jpg" alt="Photo of a tablet sketch showing a greenhouse, wildfire and a retractable crop cover" width="787" height="1002" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;object-position:center 70%"><figcaption><b>S-10</b>Smoke-triggered cover to keep wildfire ash off crops. Failed: it solves fire, not drought.</figcaption></figure>
+      </div>
+      <p class="strip-hint" aria-hidden="true">Scroll sideways for all 10 sketches</p>
+      <figure class="tag wide"><ol class="flow"><li><b>Review</b><span>6 requirements</span></li><li><b>C-Sketch</b><span>3 rounds, 13 ideas</span></li><li><b>Brainstorm</b><span>12 ideas</span></li><li><b>Compile</b><span>25 ideas</span></li><li><b>Screen</b><span>21 fail, 4 pass</span></li><li><b>Second pass</b><span>+2 ideas, both pass</span></li><li><b>Rank</b><span>6 solutions</span></li><li><b>Shortlist</b><span>6 to the matrix</span></li></ol><figcaption><b>S-11</b>Our ideation process, from requirements to a shortlist of six. Redrawn from Report 3, Figure 1.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 170 to 200 mm: screening -->
+  <section class="stratum s-plough" id="screening" data-from="170" data-to="200" aria-labelledby="h-screen" style="padding-top:1rem">
+    <div class="log" aria-hidden="true"><span class="log__depth">170–200 mm</span><span class="log__name">Screened</span></div>
+    <div class="body">
+      <h2 id="h-screen">What passed the screen</h2>
+      <p>An idea passed only if it met all six requirements. Of the first 25, only 4 passed. That was too few to compare, so we went back: mulch had failed only on lifespan, so we added it to the two soil-based ideas that passed. Ideas 26 and 27 both passed. Select any idea to see why it passed or failed.</p>
+      <ul class="ideas" id="ideas" aria-label="All 27 ideas and their screening result"></ul>
+      <p class="idea-readout" id="idea-readout" aria-live="polite">Select an idea to see its screening result.</p>
+      <div class="legend" aria-hidden="true"><span><i style="background:var(--water)"></i>Passed</span><span><i style="background:var(--frost)"></i>Passed, added in the second iteration</span><span><i style="background:rgba(241,231,216,.16);outline:1px solid rgba(241,231,216,.3)"></i>Failed</span></div>
+    </div>
+  </section>
+
+  <div class="boundary boundary--plough" aria-hidden="true"><div class="boundary__line"></div><span class="boundary__label">Plough depth 200 mm</span></div>
+
+  <!-- 200 to 300 mm: choosing -->
+  <section class="stratum s-subsoil" id="choosing" data-from="200" data-to="300" aria-labelledby="h-choose">
+    <div class="log" aria-hidden="true"><span class="log__depth">200–300 mm</span><span class="log__name">Subsoil</span><span class="log__munsell">Munsell 7.5YR 4/4</span></div>
+    <div class="body">
+      <h2 id="h-choose">Choosing one</h2>
+      <p class="lede">We scored the six survivors from 1 to 5 on five criteria, then weighted each criterion by how much growers would care.</p>
+      <p>Water use carried the most weight, because it is the need. Aquaponics, our early favourite, came last: $37,000 to install, 38 days to set up and a heated greenhouse in winter. Clay piping came first. Try your own weights below and see if you can knock it off the top.</p>
+
+      <div class="matrix">
+        <div class="weights" role="group" aria-label="Criteria weights">
+          <div class="weight"><label for="w1">C1 Setup time <output>7%</output></label><input id="w1" type="range" min="0" max="50" value="7"></div>
+          <div class="weight"><label for="w2">C2 Upkeep cost <output>23%</output></label><input id="w2" type="range" min="0" max="50" value="23"></div>
+          <div class="weight"><label for="w3">C3 Water use <output>33%</output></label><input id="w3" type="range" min="0" max="50" value="33"></div>
+          <div class="weight"><label for="w4">C4 Emissions <output>14%</output></label><input id="w4" type="range" min="0" max="50" value="14"></div>
+          <div class="weight"><label for="w5">C5 Install cost <output>23%</output></label><input id="w5" type="range" min="0" max="50" value="23"></div>
+          <div class="matrix__actions">
+            <button class="btn" type="button" data-preset="report" aria-pressed="true">Our weights</button>
+            <button class="btn" type="button" data-preset="equal" aria-pressed="false">Equal weights</button>
+            <p class="matrix__note" id="matrix-status" aria-live="polite">Weights rescale to add up to 100%.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="mtable">
+            <caption><b>S-12</b>Weighted decision matrix, Report 3, Table 6. Scores: 1 is poor, 5 is best. Weighted score = sum of score × weight. Example for clay piping: 0.07×5 + 0.23×4 + 0.33×5 + 0.14×4 + 0.23×4 = 4.40.</caption>
+            <thead><tr><th scope="col">Solution</th><th scope="col">C1<br>days</th><th scope="col">C2<br>$/yr</th><th scope="col">C3<br>L/kg</th><th scope="col">C4<br>kgCO₂e/kg</th><th scope="col">C5<br>$</th><th scope="col">Weighted score</th><th scope="col">Rank</th></tr></thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <figure class="tag wide"><svg viewBox="0 0 900 350" role="img" aria-labelledby="sens-t" class="chart"><title id="sens-t">Weighted score of each solution across six weighting scenarios. Underground clay piping is first in all six.</title>
+<line x1="230" y1="26" x2="230" y2="290" stroke="rgba(241,231,216,.18)"/>
+<text x="230" y="310" text-anchor="middle" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">1</text>
+<line x1="388" y1="26" x2="388" y2="290" stroke="rgba(241,231,216,.18)"/>
+<text x="388" y="310" text-anchor="middle" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">2</text>
+<line x1="545" y1="26" x2="545" y2="290" stroke="rgba(241,231,216,.18)"/>
+<text x="545" y="310" text-anchor="middle" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">3</text>
+<line x1="702" y1="26" x2="702" y2="290" stroke="rgba(241,231,216,.18)"/>
+<text x="702" y="310" text-anchor="middle" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">4</text>
+<line x1="860" y1="26" x2="860" y2="290" stroke="rgba(241,231,216,.18)"/>
+<text x="860" y="310" text-anchor="middle" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">5</text>
+<text x="545" y="334" text-anchor="middle" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">WEIGHTED SCORE, 1 POOR TO 5 BEST</text>
+<text x="214" y="45" text-anchor="end" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="16" font-weight="700" fill="#55cde9">Underground clay piping</text>
+<line x1="741.9" y1="40" x2="789.1" y2="40" stroke="#55cde9" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="765.5" cy="40" r="4.5" fill="#221d18" stroke="#55cde9" stroke-width="2"/>
+<circle cx="789.1" cy="40" r="4.5" fill="#221d18" stroke="#55cde9" stroke-width="2"/>
+<circle cx="741.9" cy="40" r="4.5" fill="#221d18" stroke="#55cde9" stroke-width="2"/>
+<circle cx="757.6" cy="40" r="4.5" fill="#221d18" stroke="#55cde9" stroke-width="2"/>
+<circle cx="765.5" cy="40" r="4.5" fill="#221d18" stroke="#55cde9" stroke-width="2"/>
+<circle cx="765.5" cy="40" r="7" fill="#55cde9"/>
+<text x="803.1" y="45" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">4.40</text>
+<text x="214" y="89" text-anchor="end" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="16" font-weight="400" fill="#f1e7d8">Mulched clay piping</text>
+<line x1="686.8" y1="84" x2="765.5" y2="84" stroke="#f1e7d8" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="734.0" cy="84" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="765.5" cy="84" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="686.8" cy="84" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="734.0" cy="84" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="729.3" cy="84" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="729.3" cy="84" r="7" fill="#f1e7d8"/>
+<text x="779.5" y="89" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">4.17</text>
+<text x="214" y="133" text-anchor="end" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="16" font-weight="400" fill="#f1e7d8">Sub-irrigated raised bed</text>
+<line x1="529.2" y1="128" x2="623.8" y2="128" stroke="#f1e7d8" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="576.5" cy="128" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="623.8" cy="128" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="529.2" cy="128" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="615.9" cy="128" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="619.0" cy="128" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="582.8" cy="128" r="7" fill="#f1e7d8"/>
+<text x="637.8" y="133" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">3.24</text>
+<text x="214" y="177" text-anchor="end" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="16" font-weight="400" fill="#f1e7d8">Mulched sub-irrigated bed</text>
+<line x1="529.2" y1="172" x2="623.8" y2="172" stroke="#f1e7d8" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="576.5" cy="172" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="623.8" cy="172" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="529.2" cy="172" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="615.9" cy="172" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="619.0" cy="172" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="582.8" cy="172" r="7" fill="#f1e7d8"/>
+<text x="637.8" y="177" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">3.24</text>
+<text x="214" y="221" text-anchor="end" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="16" font-weight="400" fill="#f1e7d8">Tiered farm</text>
+<line x1="442.6" y1="216" x2="576.5" y2="216" stroke="#f1e7d8" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="576.5" cy="216" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="442.6" cy="216" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="552.9" cy="216" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="560.8" cy="216" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="510.3" cy="216" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="510.3" cy="216" r="7" fill="#f1e7d8"/>
+<text x="590.5" y="221" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">2.78</text>
+<text x="214" y="265" text-anchor="end" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="16" font-weight="400" fill="#f1e7d8">Aquaponics</text>
+<line x1="332.4" y1="260" x2="489.9" y2="260" stroke="#f1e7d8" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="356.0" cy="260" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="489.9" cy="260" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="332.4" cy="260" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="403.2" cy="260" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="408.0" cy="260" r="4.5" fill="#221d18" stroke="#f1e7d8" stroke-width="2"/>
+<circle cx="408.0" cy="260" r="7" fill="#f1e7d8"/>
+<text x="503.9" y="265" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="14" fill="#e6dccb">2.13</text>
+</svg><figcaption><b>S-13</b>Sensitivity analysis. Filled dot: our weights. Open dots: the other five scenarios. We re-ran the matrix with equal weights, water at 50%, costs at 35%, emissions at 35% and a lower raised-bed cost. Clay piping ranked first every time, because it scores equal to or higher than every other option on all five criteria.</figcaption></figure>
+
+      <h3>Testing the top three before prototyping</h3>
+      <p>Each finalist rested on one risky assumption. We checked those first.</p>
+      <table class="ttable">
+        <thead><tr><th scope="col">Solution</th><th scope="col">Riskiest assumption</th><th scope="col">What we found</th></tr></thead>
+        <tbody>
+          <tr><td>Clay piping</td><td>Water seeps out fast enough for crops</td><td class="pass">Studies report about 60 to 70% less water than conventional irrigation</td></tr>
+          <tr><td>Mulched clay piping</td><td>Mulch saves enough water to pay for itself</td><td>No: mulch raised yearly cost more than it saved</td></tr>
+          <tr><td>Sub-irrigated raised bed</td><td>Farms are small enough for raised beds</td><td>No: Okanagan farms are mostly large fields</td></tr>
+        </tbody>
+      </table>
+      <figure class="tag wide" style="max-width:760px"><img src="img/top3-sketches.jpg" alt="Three cross-section sketches: clay pipe under a plant, clay pipe under mulch, and a raised bed over a water reservoir" width="1380" height="452" loading="lazy"><figcaption><b>S-14</b>Low-fidelity sketches of the top three. Clay piping went forward to prototyping.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 300 mm: the pipe -->
+  <section class="stratum s-clay" id="pipe" data-from="300" data-to="360" aria-labelledby="h-pipe">
+    <div class="log" aria-hidden="true"><span class="log__depth">300 mm</span><span class="log__name">Pipe depth</span><span class="log__munsell">Munsell 5YR 4/6</span></div>
+    <div class="body">
+      <h2 id="h-pipe">The pipe, at 300 mm</h2>
+      <p class="lede">Unglazed clay is porous. When the soil around the pipe is dry, it pulls water through the wall. When the soil is wet, it stops pulling. No pumps, no power, no timer.</p>
+      <p>A raised tank feeds the pipes by gravity. Prototype 1 was a measured drawing of one segment, used to size the wall: we calculated whether the pipe could carry the soil above it plus a 100 kg person standing on top. Switch the wall thickness to see the trade-off.</p>
+
+      <div class="pipe">
+        <svg class="pipe__svg" id="pipe-svg" viewBox="0 0 460 480" role="img" aria-labelledby="pipe-title pipe-desc">
+          <title id="pipe-title">Cross-section of the clay pipe buried 300 mm deep</title>
+          <desc id="pipe-desc">A plant at the surface sends roots down toward a clay pipe whose top sits 300 millimetres below ground, under the 200 millimetre plough depth. Drawn to scale in millimetres.</desc>
+          <defs><clipPath id="bore-clip"><circle cx="230" cy="379.5" r="37.5"/></clipPath></defs>
+          <rect x="0" y="30" width="460" height="200" fill="#4a3f34"/>
+          <rect x="0" y="230" width="460" height="250" fill="#74563f"/>
+          <rect x="0" y="23" width="460" height="8" fill="#b8916a"/>
+          <line x1="0" y1="230" x2="460" y2="230" stroke="#dccfbb" stroke-width="1.5" stroke-dasharray="10 7" opacity=".7"/>
+          <text x="10" y="222" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="13" fill="#dccfbb" letter-spacing=".5">PLOUGH DEPTH 200</text>
+          <!-- plant -->
+          <g stroke="#9ccf6a" fill="none" stroke-linecap="round">
+            <path d="M230 30 V6" stroke-width="3"/>
+            <path d="M230 14 C218 6 210 8 204 2 C214 0 224 4 230 14Z" fill="#9ccf6a" stroke-width="1"/>
+            <path d="M230 10 C242 2 250 4 257 -1 C246 -3 236 1 230 10Z" fill="#9ccf6a" stroke-width="1"/>
+          </g>
+          <g stroke="#c9b28a" fill="none" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+            <path d="M230 31 C228 80 236 130 226 190 C220 240 232 280 226 318"/>
+            <path d="M229 60 C210 90 190 110 186 150 C183 190 196 230 192 270"/>
+            <path d="M231 70 C250 100 268 118 272 160 C275 200 262 240 268 286"/>
+            <path d="M228 120 C205 150 170 165 160 200"/>
+            <path d="M232 140 C258 168 292 180 300 214"/>
+            <path d="M186 150 C172 168 150 172 140 190"/>
+            <path d="M272 160 C288 176 306 178 318 196"/>
+          </g>
+          <!-- pipe -->
+          <circle class="seep-ring" cx="230" cy="379.5" r="51.5"/>
+          <circle class="seep-ring" cx="230" cy="379.5" r="51.5"/>
+          <circle class="seep-ring" cx="230" cy="379.5" r="51.5"/>
+          <circle id="pipe-outer" cx="230" cy="379.5" r="49.5" fill="#c9673a"/>
+          <circle id="pipe-inner" cx="230" cy="379.5" r="37.5" fill="#1a120c"/>
+          <g id="pipe-water" clip-path="url(#bore-clip)"><rect x="180" y="390" width="100" height="40" fill="#55cde9"/></g>
+          <!-- dimensions -->
+          <g stroke="#f1e7d8" stroke-width="1.2" fill="#f1e7d8">
+            <line x1="380" y1="30" x2="380" y2="330" id="dim-end"/>
+            <path d="M375 38 L380 30 L385 38Z" stroke="none"/>
+            <path d="M375 322 L380 330 L385 322Z" stroke="none"/>
+            <line x1="372" y1="30" x2="388" y2="30"/>
+            <line x1="285" y1="330" x2="388" y2="330" stroke-dasharray="3 3" opacity=".7"/>
+          </g>
+          <g font-family="Heros Cn, Arial Narrow, sans-serif" fill="#f1e7d8" font-size="15" font-weight="700">
+            <text x="392" y="184">300</text>
+            <text x="392" y="200" font-weight="400" font-size="13">to pipe top</text>
+            <text x="300" y="402" id="od-label" font-weight="400" font-size="13">outside 99</text>
+            <text x="300" y="418" id="wall-label" font-size="13" fill="#ffc9a8">wall 12</text>
+            <text x="300" y="386" font-weight="400" font-size="13">inside 75</text>
+            <text x="10" y="470" font-weight="400" font-size="12" fill="#dccfbb">DRAWN TO SCALE IN MM · ROOTS SKETCHED</text>
+          </g>
+        </svg>
+
+        <div class="pipe__panel">
+          <div>
+            <p style="margin-bottom:.6rem;font-family:var(--label);letter-spacing:.06em;text-transform:uppercase;font-size:.92rem;color:var(--soil-dim)">Wall thickness, mm</p>
+            <div class="seg" role="group" aria-label="Wall thickness">
+              <button type="button" data-wall="8" aria-pressed="false">8</button>
+              <button type="button" data-wall="10" aria-pressed="false">10</button>
+              <button type="button" data-wall="12" aria-pressed="true">12</button>
+              <button type="button" data-wall="15" aria-pressed="false">15</button>
+            </div>
+          </div>
+          <dl class="readouts" aria-live="polite">
+            <div><dt>Outside diameter</dt><dd><span id="ro-od">99</span><small>mm</small></dd></div>
+            <div><dt>Crack load</dt><dd><span id="ro-cap">5.52</span><small>kN/m</small></dd></div>
+            <div><dt>Strength ÷ load</dt><dd><span id="ro-person">4.6×</span><small>soil + person</small></dd></div>
+            <div><dt>If clay is only 1 MPa</dt><dd><span id="ro-weak" class="fail">0.9×</span><small id="ro-weak-note">cracks</small></dd></div>
+          </dl>
+          <p style="font-size:.97rem;margin:0">Above 1× the pipe holds. We chose 12 mm: at our assumed clay strength of 5 MPa, it holds 4.6 times the load. If fired clay comes out as weak as 1 MPa, it would crack, so the wall needs clay of at least about 1.1 MPa. That became a test we must run before production.</p>
+          <ul class="dims">
+            <li><b>75</b> mm bore, from irrigation trials in Zimbabwe</li>
+            <li><b>300</b> mm deep, below a plough</li>
+            <li><b>300</b> mm segment + 40 mm sleeve joint</li>
+            <li><b>2.2</b> kg per segment, carried by hand</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pair">
+        <figure class="tag"><img src="img/prototype1-dimensions.png" alt="Drawing of one clay pipe segment in soil with dimensions: inside 75, wall 12, outside 99, bell outside 122, bell 40, laying length 300, overall 340, 300 deep to top of pipe" width="795" height="833" loading="lazy"><figcaption><b>S-15</b>Prototype 1: the dimensioned segment. Water seeps out mostly at the joints, so crops are planted over them.</figcaption></figure>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 360 to 600 mm: building it -->
+  <section class="stratum s-clay" id="prototypes" data-from="360" data-to="600" aria-labelledby="h-proto" style="padding-top:2rem">
+    <div class="log" aria-hidden="true"><span class="log__depth">360–600 mm</span><span class="log__name">Clay subsoil</span></div>
+    <div class="body">
+      <h2 id="h-proto">Building it</h2>
+      <p class="lede">A drawing can't tell you if a joint fits. So we made the pipe by hand, then modelled the whole system.</p>
+
+      <h3>Prototype 2: a hand-made clay pipe</h3>
+      <p>We wrapped modelling clay around a foil-covered cylinder, baked it, and fitted two pieces together by the sleeve joint. The joint fit snugly with small gaps and nothing cracked under hand pressure. The bore came out uneven, and modelling clay doesn't let water through, so we couldn't test seepage with it.</p>
+      <div class="pair">
+        <figure class="tag"><img src="img/prototype2-clay-pipe.jpg" alt="Three photos of a brown modelling-clay pipe made of two pieces joined by a sleeve" width="701" height="538" loading="lazy"><figcaption><b>S-16</b>Prototype 2: two baked clay segments joined at the sleeve.</figcaption></figure>
+        <table class="ttable" style="margin-top:0">
+          <caption style="caption-side:bottom;text-align:left;font-size:.93rem;color:var(--soil-dim);padding-top:.7rem"><b style="font-family:var(--label);color:var(--soil-text);letter-spacing:.06em">S-17</b> Prototype 2 test results. Report 4, Table 8.</caption>
+          <thead><tr><th scope="col">Test</th><th scope="col">Expected</th><th scope="col">Measured</th></tr></thead>
+          <tbody>
+            <tr><td>Stress</td><td>No cracks</td><td class="pass">No cracks</td></tr>
+            <tr><td>Joint fit</td><td>Tight, clean fit</td><td>Snug, small gaps</td></tr>
+            <tr><td>Bore shape</td><td>Round</td><td>Minor deformation</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Prototype 3: the whole system</h3>
+      <p>Prototype 2 told us nothing about how pipes meet the tank. We modelled the tank, a swappable stand and the pipe run in Onshape, then 3D printed them with 25 g of PLA for 58 cents. A taller stand gives more pressure. Every part fit in the digital and physical assembly. We showed it to six people who knew nothing about the project, and all six understood how it works.</p>
+      <div class="pair">
+        <figure class="tag"><img src="img/prototype3-cad-assembly.png" alt="Onshape assembly of a cylindrical water tank on a four-legged stand feeding an angled pipe" width="1200" height="849" loading="lazy"><figcaption><b>S-18</b>CAD assembly: tank, stand and pipe as separate modular parts.</figcaption></figure>
+        <figure class="tag"><img class="on-dark" src="img/prototype3-slicer.jpg" alt="3D printer slicer preview of the tank, stand and pipe parts laid out on the build plate" width="466" height="372" loading="lazy"><figcaption><b>S-19</b>Sliced for printing. 25 g of PLA in total.</figcaption></figure>
+        <figure class="tag"><img src="img/prototype3-printed.jpg" alt="Photo of the printed blue tank, stand and pipe on a desk" width="500" height="666" loading="lazy"><figcaption><b>S-20</b>The printed model. Used to explain the system to people outside the team.</figcaption></figure>
+      </div>
+
+      <h3>Does clay really water only dry soil?</h3>
+      <p>For our final video we tested the idea the whole design rests on. We buried two clay pots, one in dry soil and one in wet soil, poured 5 oz of water into each and taped over the tops to stop evaporation. After 15 hours, the pot in dry soil had lost three times as much water.</p>
+      <div class="pair" style="align-items:center">
+        <figure class="tag">
+          <div class="pots" role="img" aria-label="Two clay pots. The pot in dry soil lost 1.5 ounces of 5. The pot in wet soil lost 0.5 ounces of 5.">
+            <svg viewBox="0 0 220 210" aria-hidden="true">
+              <rect width="220" height="210" fill="#b8916a"/>
+              <g stroke="#4a3526" stroke-width="1.4" opacity=".5" fill="none"><path d="M0 60 L40 72 L70 40 M120 30 L150 70 L220 64 M10 150 L48 170 L60 210 M170 140 L200 180"/></g>
+              <ellipse cx="110" cy="118" rx="96" ry="82" fill="#55cde9" opacity=".22"/>
+              <path d="M70 52 H150 L140 178 H80 Z" fill="#c9673a"/>
+              <path d="M78 60 H142 L134 170 H86 Z" fill="#1a120c"/>
+              <path d="M81.5 98 H138.5 L134 170 H86 Z" fill="#55cde9"/>
+              <rect x="64" y="44" width="92" height="9" fill="#9a9a92"/>
+              <text x="110" y="200" text-anchor="middle" font-family="Heros Cn, sans-serif" font-size="13" font-weight="700" fill="#1e150e">DRY SOIL</text>
+            </svg>
+            <svg viewBox="0 0 220 210" aria-hidden="true">
+              <rect width="220" height="210" fill="#4a3f34"/>
+              <ellipse cx="110" cy="118" rx="62" ry="68" fill="#55cde9" opacity=".14"/>
+              <path d="M70 52 H150 L140 178 H80 Z" fill="#c9673a"/>
+              <path d="M78 60 H142 L134 170 H86 Z" fill="#1a120c"/>
+              <path d="M79 71 H141 L134 170 H86 Z" fill="#55cde9"/>
+              <rect x="64" y="44" width="92" height="9" fill="#9a9a92"/>
+              <text x="110" y="200" text-anchor="middle" font-family="Heros Cn, sans-serif" font-size="13" font-weight="700" fill="#f1e7d8">WET SOIL</text>
+            </svg>
+          </div>
+          <figcaption><b>S-21</b>Seepage test, single trial, read to the nearest half ounce. Water left in each pot after 15 hours, drawn to scale. The halo marks where water went into the soil.</figcaption>
+        </figure>
+        <dl class="readouts">
+          <div><dt>Dry soil pot lost</dt><dd>1.5<small>oz of 5</small></dd></div>
+          <div><dt>Wet soil pot lost</dt><dd>0.5<small>oz of 5</small></dd></div>
+          <div><dt>Ratio</dt><dd class="ok">3×</dd></div>
+          <div><dt>Pot wall</dt><dd>3.3<small>mm vs 12 mm pipe</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="boundary boundary--frost" aria-hidden="true"><div class="boundary__line"></div><span class="boundary__label">Frost depth 600 mm</span></div>
+
+  <!-- 600 mm and below: limits -->
+  <section class="stratum s-deep" id="limits" data-from="600" data-to="660" aria-labelledby="h-limits">
+    <div class="log" aria-hidden="true"><span class="log__depth">600 mm</span><span class="log__name">Below frost</span><span class="log__munsell">Munsell 2.5Y 4/2</span></div>
+    <div class="body">
+      <h2 id="h-limits">Where it can fail</h2>
+      <p class="lede">Our pipe sits at 300 mm. Local rules ask for 600 mm of cover against frost, and wet clay cracks when it freezes. That is the design's biggest weakness.</p>
+      <p>I wrote the risk assessment for Report 4. We rated nine risks by likelihood and severity over the system's 5-year life, then planned a response for every high and extreme one.</p>
+      <div class="risk">
+        <figure>
+          <div class="rgrid" role="img" aria-label="Risk matrix. Extreme: R2 freezing and R4 drought at likelihood 4, severity 4. High: R1 cracking and R7 adoption at likelihood 3, severity 4, and R3 worker injury at likelihood 2, severity 5. Moderate: R5, R6, R8 at 3 by 3, and R9 at 3 by 2.">
+            <div class="ax">5</div><div class="cell z-mod"></div><div class="cell z-high"></div><div class="cell z-ext"></div><div class="cell z-ext"></div><div class="cell z-ext"></div>
+            <div class="ax">4</div><div class="cell z-low"></div><div class="cell z-mod"></div><div class="cell z-high"></div><div class="cell z-ext"><span class="rid">R2</span><span class="rid">R4</span></div><div class="cell z-ext"></div>
+            <div class="ax">3</div><div class="cell z-low"></div><div class="cell z-mod"><span class="rid">R9</span></div><div class="cell z-mod"><span class="rid">R5</span><span class="rid">R6</span><span class="rid">R8</span></div><div class="cell z-high"><span class="rid">R1</span><span class="rid">R7</span></div><div class="cell z-ext"></div>
+            <div class="ax">2</div><div class="cell z-low"></div><div class="cell z-low"></div><div class="cell z-mod"></div><div class="cell z-mod"></div><div class="cell z-high"><span class="rid">R3</span></div>
+            <div class="ax">1</div><div class="cell z-low"></div><div class="cell z-low"></div><div class="cell z-low"></div><div class="cell z-low"></div><div class="cell z-mod"></div>
+            <div></div><div class="ax">1</div><div class="ax">2</div><div class="ax">3</div><div class="ax">4</div><div class="ax">5</div>
+          </div>
+          <div class="rgrid-cap"><span>↑ Likelihood</span><span>Severity →</span></div>
+          <figcaption class="tag" style="margin-top:1rem;font-size:.93rem;color:var(--soil-dim)"><b style="font-family:var(--label);color:var(--soil-text);letter-spacing:.06em">S-22</b> Risk matrix, Report 4, Figure 8. Score = likelihood × severity. Green is low, yellow moderate, orange high, red extreme.</figcaption>
+        </figure>
+        <ul class="mitig">
+          <li><span class="rid">R2</span><p><strong>Frost cracks the pipes.</strong> Drain sloped rows before frost, mulch over winter, and freeze-thaw test the fired clay (ASTM C67). <span class="shift">Extreme 16 → moderate 8</span></p></li>
+          <li><span class="rid">R4</span><p><strong>Drought empties the tank.</strong> Size the tank for the dry season, add a backup line from the farm's licence, and insure the crop. <span class="shift">Extreme 16 → moderate 9</span></p></li>
+          <li><span class="rid">R1</span><p><strong>Pipes crack or leak.</strong> Crush-test fired rings to 1.1 MPa or switch to the 15 mm wall; wrap joints in geotextile; keep feet and vehicles on marked walkways. <span class="shift">High 12 → moderate 8</span></p></li>
+          <li><span class="rid">R7</span><p><strong>Growers don't adopt it.</strong> Start with a pilot row that measures the water saved, so growers see proof first. <span class="shift">High 12 → moderate 8</span></p></li>
+          <li><span class="rid">R3</span><p><strong>A worker is hurt at the tank.</strong> Ground-level tank where possible, otherwise an anchored stand under 3 m (WorkSafeBC). <span class="shift">High 10 → moderate 5</span></p></li>
+        </ul>
+      </div>
+      <h3>What our numbers can't prove yet</h3>
+      <p>Our water estimate, about 88 L per kg of lettuce against 250 L/kg for conventional irrigation, comes from clay-pot studies in warmer climates, not Okanagan soil. The seepage test was one trial with pots, whose walls are a quarter as thick as our pipe, so real pipes will seep more slowly. Only a field trial settles this.</p>
+    </div>
+  </section>
+
+  <!-- 660 to 700 mm: what happens next -->
+  <section class="stratum s-rock" id="next" data-from="660" data-to="700" aria-labelledby="h-next">
+    <div class="log" aria-hidden="true"><span class="log__depth">660–700 mm</span><span class="log__name">End of log</span></div>
+    <div class="body">
+      <h2 id="h-next">What happens next</h2>
+      <p class="lede">The next step is two test rows on one Okanagan farm, measured against a conventional row for a full growing season.</p>
+      <p>Our implementation plan runs from funding and Syilx Okanagan Nation consultation, through kiln testing of the fired pipe, to installing the rows and a field day where the grower decides whether to scale up. It takes about a year from the first funding application.</p>
+      <figure class="tag wide"><svg viewBox="0 0 900 410" role="img" aria-labelledby="gantt-t" class="chart"><title id="gantt-t">Implementation timeline, October 2027 to October 2028. The critical path runs through funding, pipe testing, site assessment, installation, one season of monitoring and the scale-up decision.</title>
+<line x1="300.0" y1="24" x2="300.0" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="304.0" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">OCT</text>
+<line x1="340.0" y1="24" x2="340.0" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="344.0" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">NOV</text>
+<line x1="382.9" y1="24" x2="382.9" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="386.9" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">DEC</text>
+<line x1="427.1" y1="24" x2="427.1" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="431.1" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">JAN</text>
+<line x1="471.4" y1="24" x2="471.4" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="475.4" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">FEB</text>
+<line x1="512.9" y1="24" x2="512.9" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="516.9" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">MAR</text>
+<line x1="557.1" y1="24" x2="557.1" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="561.1" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">APR</text>
+<line x1="600.0" y1="24" x2="600.0" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="604.0" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">MAY</text>
+<line x1="644.3" y1="24" x2="644.3" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="648.3" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">JUN</text>
+<line x1="687.1" y1="24" x2="687.1" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="691.1" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">JUL</text>
+<line x1="731.4" y1="24" x2="731.4" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="735.4" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">AUG</text>
+<line x1="775.7" y1="24" x2="775.7" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="779.7" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">SEP</text>
+<line x1="818.6" y1="24" x2="818.6" y2="360" stroke="rgba(241,231,216,.18)"/>
+<text x="822.6" y="18" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">OCT</text>
+<text x="0" y="59" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" font-weight="700" fill="#55cde9">T1</text>
+<text x="34" y="59" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" fill="#f1e7d8">Funding</text>
+<rect x="300.0" y="46" width="120.0" height="18" rx="2" fill="#c9673a"/>
+<text x="426.0" y="60" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">84 d</text>
+<text x="0" y="99" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" font-weight="700" fill="#e6dccb">T2</text>
+<text x="34" y="99" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" fill="#f1e7d8">Approvals and Syilx consultation</text>
+<rect x="300.0" y="86" width="80.0" height="18" rx="2" fill="rgba(241,231,216,.35)"/>
+<text x="386.0" y="100" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">56 d</text>
+<text x="0" y="139" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" font-weight="700" fill="#55cde9">T3</text>
+<text x="34" y="139" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" fill="#f1e7d8">Source and test fired pipe</text>
+<rect x="420.0" y="126" width="100.0" height="18" rx="2" fill="#c9673a"/>
+<text x="526.0" y="140" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">70 d</text>
+<text x="0" y="179" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" font-weight="700" fill="#e6dccb">T4</text>
+<text x="34" y="179" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" fill="#f1e7d8">Municipal permits</text>
+<rect x="380.0" y="166" width="40.0" height="18" rx="2" fill="rgba(241,231,216,.35)"/>
+<text x="426.0" y="180" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">28 d</text>
+<text x="0" y="219" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" font-weight="700" fill="#55cde9">T5</text>
+<text x="34" y="219" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" fill="#f1e7d8">Assess the pilot farm</text>
+<rect x="520.0" y="206" width="30.0" height="18" rx="2" fill="#c9673a"/>
+<text x="556.0" y="220" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">21 d</text>
+<text x="0" y="259" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" font-weight="700" fill="#55cde9">T6</text>
+<text x="34" y="259" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" fill="#f1e7d8">Install two test rows</text>
+<rect x="550.0" y="246" width="10.0" height="18" rx="2" fill="#c9673a"/>
+<text x="566.0" y="260" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">7 d</text>
+<text x="0" y="299" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" font-weight="700" fill="#55cde9">T7</text>
+<text x="34" y="299" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" fill="#f1e7d8">Monitor one growing season</text>
+<rect x="560.0" y="286" width="240.0" height="18" rx="2" fill="#c9673a"/>
+<text x="806.0" y="300" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">168 d</text>
+<text x="0" y="339" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" font-weight="700" fill="#55cde9">T8</text>
+<text x="34" y="339" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="15" fill="#f1e7d8">Field day and scale-up decision</text>
+<rect x="800.0" y="326" width="40.0" height="18" rx="2" fill="#c9673a"/>
+<text x="846.0" y="340" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="12" fill="#e6dccb">28 d</text>
+<rect x="0" y="378" width="16" height="12" rx="2" fill="#c9673a"/><text x="22" y="388" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="13" fill="#e6dccb">CRITICAL PATH</text>
+<rect x="140" y="378" width="16" height="12" rx="2" fill="rgba(241,231,216,.35)"/><text x="162" y="388" font-family="Heros Cn, Arial Narrow, sans-serif" font-size="13" fill="#e6dccb">HAS SLACK</text>
+</svg><figcaption><b>S-23</b>Implementation timeline, October 2027 to October 2028, redrawn from the Report 5 Gantt chart. Orange bars are the critical path. <a href="img/implementation-gantt.png">Full Gantt chart with subtasks</a>.</figcaption></figure>
+
+      <h3 id="my-role">What I did</h3>
+      <ul class="roles">
+        <li><b>Report 1</b><span>Wrote the problem statement and why it matters for Okanagan food supply.</span></li>
+        <li><b>Report 3</b><span>External communications lead with our TA. Worked on the ideation section and took part in every C-Sketch round.</span></li>
+        <li><b>Report 4</b><span>Deliverable lead: planned the tasks, compiled the report and submitted it. Wrote the risk assessment, its matrix and the mitigation plan.</span></li>
+        <li><b>Report 5</b><span>Wrote the implementation team structure: who builds, tests, installs and monitors the pilot. Minute-taker for the team.</span></li>
+        <li><b>Video</b><span>Presented the seepage test, the cost case and the design's limits.</span></li>
+        <li><b>Team</b><span>Built our meeting schedule around five timetables.</span></li>
+      </ul>
+      <div class="endlog">
+        <a class="go" href="reflection.html">Watch my reflection <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <a class="go go--ghost" href="index.html">About me</a>
+        <span class="go go--ghost fill" style="cursor:default">Team video: link to add</span>
+      </div>
+    </div>
+  </section>
+  <footer class="foot">APSC 169 Fundamentals of Sustainable Engineering Design · Studio L2N3, Team 3 · UBC Okanagan School of Engineering · Figures from our Design Reports 1 to 5.</footer>
+</main>
+
+<script src="js/gauge.js" defer></script>
+<script src="js/project.js" defer></script>
+</body>
+</html>

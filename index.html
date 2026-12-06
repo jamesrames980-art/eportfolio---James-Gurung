@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James Gurung | Engineering ePortfolio</title>
+<meta name="description" content="James Gurung, first-year engineering student at UBC Okanagan. Background, skills, projects and contact.">
+<meta name="theme-color" content="#2f2a25">
+<link rel="preload" href="fonts/archivo-black.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#background">Skip to my background</a>
+
+<aside class="gauge" aria-hidden="true" data-max="300">
+  <div class="gauge__read"><b>0</b><span>mm deep</span></div>
+  <div class="gauge__scale"><div class="gauge__needle"></div></div>
+  <div class="gauge__unit">DEPTH MM</div>
+</aside>
+
+<main>
+  <header class="surface" data-from="0" data-to="0">
+    <div class="site-head">
+      <a class="site-head__name" href="index.html">James Gurung</a>
+      <nav aria-label="Site">
+        <a href="index.html" aria-current="page">About me</a>
+        <a href="project.html">Project</a>
+        <a href="reflection.html">Reflection</a>
+      </nav>
+    </div>
+    <div class="surface__body">
+      <div class="profile">
+        <div>
+          <h1 class="about-name">James Gurung</h1>
+          <p class="surface__need">First-year engineering student at UBC Okanagan. <span class="fill">One line on what kind of engineer you want to be.</span></p>
+          <p class="surface__meta">Bachelor of Applied Science · UBC Okanagan · Kelowna, B.C.</p>
+        </div>
+        <div class="headshot"><span class="fill">Headshot to add</span></div>
+      </div>
+    </div>
+  </header>
+  <div class="groundline" aria-hidden="true">
+    <svg viewBox="0 0 1200 42" preserveAspectRatio="none"><path d="M0 42 L0 30 C80 26 140 33 220 29 S380 24 460 31 S640 34 720 27 S900 25 980 32 S1120 30 1200 27 L1200 42Z" fill="#2f2a25"/></svg>
+    <a class="dig" href="#background"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Dig down</a>
+  </div>
+
+  <section class="stratum s-topsoil" id="background" data-from="0" data-to="100" aria-labelledby="h-bg">
+    <div class="log" aria-hidden="true"><span class="log__depth">0–100 mm</span><span class="log__name">Background</span></div>
+    <div class="body">
+      <h2 id="h-bg">Why engineering</h2>
+      <p class="lede"><span class="fill">Two or three sentences in your words: where you grew up, and the moment or person that pointed you toward engineering.</span></p>
+      <p>Before university I coached soccer, which meant explaining the same plan to players and to their parents in two very different ways. I still use that every week: my design team needed someone to line up five timetables and keep our TA informed, and that was me.</p>
+    </div>
+  </section>
+
+  <section class="stratum s-plough" id="skills" data-from="100" data-to="200" aria-labelledby="h-skills">
+    <div class="log" aria-hidden="true"><span class="log__depth">100–200 mm</span><span class="log__name">Skills</span></div>
+    <div class="body">
+      <h2 id="h-skills">What I bring to a team</h2>
+      <ul class="roles">
+        <li><b>Planning</b><span>Work breakdowns, Gantt charts and critical-path analysis from APSC 169. I wrote the implementation team plan for our pilot.</span></li>
+        <li><b>Risk</b><span>Identified and rated nine risks for our clay irrigation design and wrote a mitigation for each high and extreme one.</span></li>
+        <li><b>Analysis</b><span>Statics, linear algebra, engineering analysis and matter and energy this year. Excel for data and decision matrices.</span></li>
+        <li><b>People</b><span>Coaching, TA communication and running team schedules.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stratum s-subsoil" id="work" data-from="200" data-to="260" aria-labelledby="h-work">
+    <div class="log" aria-hidden="true"><span class="log__depth">200–260 mm</span><span class="log__name">Work</span></div>
+    <div class="body">
+      <h2 id="h-work">Projects</h2>
+      <ul class="roles">
+        <li><b>APSC 169</b><span><a href="project.html">Watering from below</a>: buried clay pipe irrigation for Okanagan farms in drought. Team of five, three prototypes.</span></li>
+        <li><b>APSC 176</b><span>Research proposal on smart EV charging and the load it puts on neighbourhood transformers in the Netherlands. <span class="fill">Link to add</span></span></li>
+        <li><b>Aerospace</b><span>Member of the UBC Okanagan Aerospace Design Team. <span class="fill">Your role and what the team is building</span></span></li>
+      </ul>
+      <h3>Where I'm heading</h3>
+      <p><span class="fill">One or two sentences: the field or kind of work you want after graduating, and why.</span></p>
+    </div>
+  </section>
+
+  <section class="stratum s-rock" id="contact" data-from="260" data-to="300" aria-labelledby="h-contact">
+    <div class="log" aria-hidden="true"><span class="log__depth">260–300 mm</span><span class="log__name">Contact</span></div>
+    <div class="body">
+      <h2 id="h-contact">Get in touch</h2>
+      <p>Outside class I play soccer and music. I'm glad to talk about any of the work on this site.</p>
+      <div class="endlog">
+        <span class="go fill" style="cursor:default">Email to add</span>
+        <span class="go go--ghost fill" style="cursor:default">LinkedIn to add</span>
+        <a class="go go--ghost" href="project.html">See my design project</a>
+      </div>
+    </div>
+  </section>
+  <footer class="foot">James Gurung · UBC Okanagan School of Engineering · ePortfolio, December 2026</footer>
+</main>
+
+<script src="js/gauge.js" defer></script>
+</body>
+</html>
