@@ -14,7 +14,7 @@
 <a class="skip" href="#monitor">Skip to my background</a>
 <nav class="rail" aria-label="Page sheets">
   <div class="rail__read" aria-hidden="true"><b>00</b>SHEET</div>
-  <div class="rail__track"><div class="rail__fill"><div class="rail__flow"></div></div><a class="rail__node" href="#monitor" data-for="monitor" aria-label="Section 01: background, smart current monitor">01</a><a class="rail__node" href="#skills" data-for="skills" aria-label="Section 02: skills">02</a><a class="rail__node" href="#contact" data-for="contact" aria-label="Section 03: beyond the bench and contact">03</a></div>
+  <div class="rail__track"><div class="rail__fill"><div class="rail__flow"></div></div><a class="rail__node" href="#monitor" data-for="monitor" aria-label="Section 01: smart current monitor">01</a><a class="rail__node" href="#aero" data-for="aero" aria-label="Section 02: drone power circuit">02</a><a class="rail__node" href="#skills" data-for="skills" aria-label="Section 03: skills">03</a><a class="rail__node" href="#contact" data-for="contact" aria-label="Section 04: what is next and contact">04</a></div>
 </nav>
 <main>
 <header class="hero about-hero">
@@ -27,7 +27,7 @@
       <h1><span>James</span><span class="cy">Gurung</span></h1>
       <p class="lede" style="margin-top:1.5rem">First-year engineering student at UBC Okanagan. <span class="fill">One line on what kind of engineer you want to be.</span></p>
       <div class="ends" style="margin-top:1.75rem">
-        <a class="go" href="#monitor">See my current monitor <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <a class="go" href="#monitor">See my work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
       </div>
     </div>
     <figure class="frame headshot"><span class="fill">Headshot to add</span></figure>
@@ -97,14 +97,87 @@
   </div>
 </section>
 
+<section class="sheet" id="aero" aria-labelledby="h-aero">
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">02</div><div><h2 id="h-aero">Power for a competition drone</h2></div></div>
+  <div class="sheet__body">
+    <p class="lede">On my aerospace design team, I designed the 5 V power supply circuit for the drone we were building for the Aerial Evolution Association of Canada 2027 Student UAS Competition.</p>
+    <p>The competition asks student teams to act as bidders for a wildlife conservation client. Each team designs an uncrewed aircraft that surveys a herd of deer decoys, reads the codes on their ear tags, then tags, tracks and samples them. It flies at the Medicine Hat RC'ers Club in Alberta from May 14 to 16, 2027.</p>
+    <ul class="mission">
+      <li><b data-count>15 kg</b><span>Maximum takeoff weight, payload included</span></li>
+      <li><b data-count>100 m</b><span>Altitude limit above ground</span></li>
+      <li><b>3 to 5 km</b><span>Length of the survey course</span></li>
+      <li><b>Electric</b><span>Only electric propulsion allowed, with a flight termination system</span></li>
+    </ul>
+    <p class="mcite">Source: AEAC 2027 Student Competition Concept of Operations, v1.0, September 8, 2026.</p>
+
+    <h3>The circuit</h3>
+    <p>A drone carries electronics that need a steady 5 V, and the supply voltage is higher than that. My circuit steps it down with an LM2596 switching regulator, built around the four parts the chip needs: an input capacitor, an inductor, a catch diode and an output capacitor. Select any part to see what it does.</p>
+    <figure class="circuit">
+      <div class="circuit-scroll"><svg viewBox="0 0 860 260" role="img" aria-labelledby="ckt-t ckt-d" id="ckt">
+<title id="ckt-t">James's 5 V step-down regulator schematic, redrawn</title>
+<desc id="ckt-d">A DC input J1 feeds a 470 microfarad input capacitor and the VIN pin of an LM2596T-5 regulator. The regulator's output passes a Schottky catch diode to ground and a 68 microhenry inductor to a 220 microfarad output capacitor and the two-pin output connector J2. The feedback pin connects to the output. The ON/OFF pin is tied to ground.</desc>
+<path class="wire gnd" d="M66 110 H90 V205 H756 M774 128 H756 V205"/>
+<path class="wire" d="M66 80 H240"/>
+<path class="wire" d="M410 135 H440 V120 H550 q7.5 -16 15 0 q7.5 -16 15 0 q7.5 -16 15 0 q7.5 -16 15 0 H740 V100 H774"/>
+<path class="wire" d="M410 80 H440 V25 H650 V120"/>
+<path class="wire" d="M160 80 V140 M160 150 V205 M240 135 H228 V205 M325 160 V205 M510 120 V150 M510 178 V205 M650 120 V140 M650 150 V205"/>
+<path class="hot" id="hot-in" d="M66 80 H240"/><path class="hot" id="hot-out" d="M410 135 H440 V120 H550 q7.5 -16 15 0 q7.5 -16 15 0 q7.5 -16 15 0 q7.5 -16 15 0 H740 V100 H774"/>
+<g class="wire"><path d="M140 140 H180 M140 150 Q160 143 180 150"/><path d="M630 140 H670 M630 150 Q650 143 670 150"/></g>
+<text x="140" y="132" class="pin">+</text><text x="630" y="132" class="pin">+</text>
+<path d="M496 178 H524 L510 152 Z" fill="#15120e"/><path class="wire" d="M494 148 V152 H526 V156"/>
+<rect x="240" y="55" width="170" height="105" fill="#f7e7b4" stroke="#15120e" stroke-width="2.2"/>
+<text x="250" y="85" class="lbl">VIN</text><text x="250" y="140" class="lbl">ON/OFF</text><text x="400" y="85" class="lbl" text-anchor="end">FB</text><text x="400" y="140" class="lbl" text-anchor="end">OUT</text><text x="325" y="153" class="pin" text-anchor="middle">GND</text>
+<text x="232" y="74" class="pin" text-anchor="end">1</text><text x="232" y="129" class="pin" text-anchor="end">5</text><text x="418" y="74" class="pin">4</text><text x="418" y="129" class="pin">2</text><text x="331" y="176" class="pin">3</text>
+<text x="325" y="30" class="lbl" text-anchor="middle">U1</text><text x="325" y="47" class="val" text-anchor="middle">LM2596T-5</text>
+<path class="wire" d="M40 80 H66 M40 110 H66"/><rect x="30" y="72" width="10" height="46" fill="#15120e"/>
+<text x="30" y="58" class="lbl">J1</text><text x="30" y="140" class="val">DC IN</text>
+<text x="168" y="110" class="lbl">C1</text><text x="168" y="128" class="val">470 µF</text>
+<text x="580" y="92" class="lbl" text-anchor="middle">L1</text><text x="580" y="76" class="val" text-anchor="middle">68 µH</text>
+<text x="532" y="170" class="lbl">D1</text><text x="532" y="188" class="val">Schottky</text>
+<text x="678" y="140" class="lbl">C2</text><text x="678" y="159" class="val">220 µF</text>
+<path class="wire" d="M774 100 H800 M774 128 H800"/><rect x="800" y="92" width="10" height="44" fill="#15120e"/>
+<text x="792" y="82" class="lbl">J2</text><text x="782" y="158" class="val">5 V OUT</text>
+<circle class="node" cx="160" cy="80" r="4"/><circle class="node" cx="510" cy="120" r="4"/><circle class="node" cx="650" cy="120" r="4"/><circle class="node" cx="160" cy="205" r="4"/><circle class="node" cx="228" cy="205" r="4"/><circle class="node" cx="325" cy="205" r="4"/><circle class="node" cx="510" cy="205" r="4"/><circle class="node" cx="650" cy="205" r="4"/>
+<path class="wire gnd" d="M395 205 V222 M381 222 H409 M386 229 H404 M391 236 H399"/><text x="410" y="246" class="pin">GND</text>
+<g class="dots">
+<circle class="dot" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" begin="0s"><mpath href="#hot-in"/></animateMotion></circle>
+<circle class="dot" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" begin="0.8s"><mpath href="#hot-in"/></animateMotion></circle>
+<circle class="dot" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#hot-out"/></animateMotion></circle>
+<circle class="dot" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s"><mpath href="#hot-out"/></animateMotion></circle>
+<circle class="dot" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#hot-out"/></animateMotion></circle>
+</g>
+<g class="part" data-part="J1" tabindex="0" role="button" aria-label="J1, DC input"><rect class="hit" x="18" y="44" width="64" height="104" rx="4"/></g>
+<g class="part" data-part="C1" tabindex="0" role="button" aria-label="C1, 470 microfarad input capacitor"><rect class="hit" x="128" y="94" width="96" height="70" rx="4"/></g>
+<g class="part" data-part="U1" tabindex="0" role="button" aria-label="U1, LM2596T-5 regulator"><rect class="hit" x="242" y="14" width="166" height="144" rx="4"/></g>
+<g class="part" data-part="ON" tabindex="0" role="button" aria-label="ON/OFF pin tied to ground"><rect class="hit" x="226" y="140" width="14" height="60" rx="4"/></g>
+<g class="part" data-part="FB" tabindex="0" role="button" aria-label="FB, feedback line"><rect class="hit" x="440" y="12" width="214" height="26" rx="4"/></g>
+<g class="part" data-part="D1" tabindex="0" role="button" aria-label="D1, Schottky catch diode"><rect class="hit" x="488" y="140" width="110" height="54" rx="4"/></g>
+<g class="part" data-part="L1" tabindex="0" role="button" aria-label="L1, 68 microhenry inductor"><rect class="hit" x="545" y="60" width="72" height="72" rx="4"/></g>
+<g class="part" data-part="C2" tabindex="0" role="button" aria-label="C2, 220 microfarad output capacitor"><rect class="hit" x="618" y="125" width="122" height="40" rx="4"/></g>
+<g class="part" data-part="J2" tabindex="0" role="button" aria-label="J2, 5 volt output"><rect class="hit" x="776" y="70" width="80" height="96" rx="4"/></g>
+</svg></div>
+      <div class="circuit-read" id="ckt-read" aria-live="polite"></div>
+      <figcaption class="mcap" style="padding:.9rem 0 0"><b>FIG 04</b>My schematic, redrawn. Gold dots trace the current path from input to output. Part values are from my KiCad file.</figcaption>
+    </figure>
+    <div class="specs">
+      <div class="spec"><b data-count>5 V</b><span>Fixed output</span></div>
+      <div class="spec"><b data-count>3 A</b><span>Rated output current</span></div>
+      <div class="spec"><b data-count>150 kHz</b><span>Switching frequency</span></div>
+      <div class="spec"><b data-count>40 V</b><span>Maximum input</span></div>
+    </div>
+    <p class="mcite">Ratings from the Texas Instruments LM2596 datasheet.</p>
+    <figure class="frame wide"><img src="aero-schematic-kicad.png" alt="KiCad schematic: J1 DC input, C1 470 microfarad, U1 LM2596T-5, D1 Schottky, L1 68 microhenry, C2 220 microfarad, J2 output socket" width="960" height="270" loading="lazy"><figcaption><b>FIG 05</b>The original schematic in KiCad.</figcaption></figure>
+  </div>
+</section>
 <section class="sheet" id="skills" aria-labelledby="h-a2">
-  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">02</div><div><h2 id="h-a2">What I bring to a team</h2></div></div>
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">03</div><div><h2 id="h-a2">What I bring to a team</h2></div></div>
   <div class="sheet__body">
     <ul class="roles">
+      <li><b>Circuits</b><span>Schematic design in KiCad, including a 5 V switching regulator for a drone.</span></li>
       <li><b>Hardware</b><span>Wiring an Arduino Uno to a current sensor and an I2C display on a breadboard.</span></li>
       <li><b>Code</b><span>Arduino C++: reading analog inputs, converting them to real units, and printing to an LCD and the serial monitor for debugging.</span></li>
       <li><b>Debugging</b><span>Tracing a jumpy reading to sensor noise, re-measuring the zero point, and filtering it out with a dead band.</span></li>
-      <li><b>Tools</b><span>Arduino IDE and Excel.</span></li>
+      <li><b>Tools</b><span>KiCad, Arduino IDE and Excel.</span></li>
       <li><b>People</b><span>Coaching soccer: explaining the same plan to players and to their parents in two very different ways.</span></li>
     </ul>
   </div>
@@ -113,10 +186,10 @@
 
 
 <section class="sheet" id="contact" aria-labelledby="h-a4">
-  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">03</div><div><h2 id="h-a4">What's next, and how to reach me</h2></div></div>
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">04</div><div><h2 id="h-a4">What's next, and how to reach me</h2></div></div>
   <div class="sheet__body">
     <ul class="roles">
-      <li><b>Aerospace</b><span>Member of the UBC Okanagan Aerospace Design Team. <span class="fill">Your role and what the team is building</span></span></li>
+      <li><b>Aerospace</b><span>Electrical design for the team's competition drone. <a href="#aero">See section 02</a>.</span></li>
       <li><b>Heading</b><span><span class="fill">One or two sentences: the field or kind of work you want after graduating, and why.</span></span></li>
       <li><b>Outside</b><span>Soccer and music.</span></li>
     </ul>
@@ -130,5 +203,7 @@
 </main>
 <script src="rail.js" defer></script>
 <script src="lcd.js" defer></script>
+<script src="circuit.js" defer></script>
+<script src="motion.js" defer></script>
 </body>
 </html>
