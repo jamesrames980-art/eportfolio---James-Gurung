@@ -482,3 +482,9 @@ pre.code .n { color: var(--gold-lite); display: inline; padding: 0; }
   .chart-scroll { padding-bottom: .5rem; }
   .chart-hint { display: block; }
 }
+/* sensitivity chart: a stacked phone layout replaces sideways scrolling */
+.chart--narrow { display: none; }
+@media (max-width: 700px) {
+  .chart-scroll--sens { display: none; }
+  .chart--narrow { display: block; max-width: 460px; margin: 0 auto; }
+}
