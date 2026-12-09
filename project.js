@@ -47,6 +47,7 @@
         list.querySelectorAll('.idea[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false'));
         b.setAttribute('aria-pressed', 'true');
         readout.innerHTML = '<strong>Idea ' + n + ': ' + name + '.</strong> <span class="' + (res === 'pass' ? 'ok' : 'no') + '">' + (res === 'pass' ? 'PASSED' : 'FAILED') + '</span><br>' + why + ' <span class="muted">Source: ' + src + '.</span>';
+        readout.classList.remove('is-new'); void readout.offsetWidth; readout.classList.add('is-new');
       });
       li.appendChild(b);
       list.appendChild(li);

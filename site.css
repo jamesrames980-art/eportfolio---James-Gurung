@@ -173,6 +173,9 @@ figure { margin: 0; }
 .idea[data-result="pass"]:hover, .idea[data-result="pass"][aria-pressed="true"] { color: var(--paper); outline: 3px solid var(--gold); outline-offset: 2px; }
 .idea[data-result="pass"][data-iter="2"]:hover, .idea[data-result="pass"][data-iter="2"][aria-pressed="true"] { color: var(--ink); outline-color: var(--ink); }
 .readout { min-height: 3.5rem; margin-top: 1.1rem; padding: .9rem 1.15rem; border-left: 4px solid var(--gold); background: var(--card); max-width: 78ch; }
+@media (max-width: 900px) { #idea-readout { position: sticky; bottom: .75rem; z-index: 3; box-shadow: 0 10px 28px -10px rgba(21,18,14,.35); } }
+@media (prefers-reduced-motion: no-preference) { .readout.is-new { animation: readout-in .6s var(--ease); } }
+@keyframes readout-in { from { background-color: #f3e6c4; border-left-color: var(--ink); } }
 .readout .ok, .readout .no { font-weight: 800; letter-spacing: .1em; font-size: .8rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 1.4rem; font-weight: 700; font-size: .74rem; color: var(--ink-2); margin-top: 1rem; text-transform: uppercase; letter-spacing: .14em; }
 .legend span { display: inline-flex; gap: .5rem; align-items: center; }
