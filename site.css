@@ -323,6 +323,26 @@ pre.code .n { color: var(--gold-lite); display: inline; padding: 0; }
 .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .screen__empty { text-align: center; padding: 1.5rem; }
 .screen__empty svg { width: 72px; height: 72px; margin: 0 auto 1rem; display: block; }
+/* empty video screen: gold play mark and drawing-sheet corner marks; an embedded iframe covers both */
+.screen::before { content: ""; position: absolute; inset: clamp(10px, 2.2vw, 22px); pointer-events: none; opacity: .55;
+  --g: linear-gradient(var(--gold-lite), var(--gold-lite));
+  background: var(--g) left top / 24px 2px no-repeat, var(--g) left top / 2px 24px no-repeat,
+    var(--g) right top / 24px 2px no-repeat, var(--g) right top / 2px 24px no-repeat,
+    var(--g) left bottom / 24px 2px no-repeat, var(--g) left bottom / 2px 24px no-repeat,
+    var(--g) right bottom / 24px 2px no-repeat, var(--g) right bottom / 2px 24px no-repeat; }
+.screen__mark circle { fill: none; stroke: var(--gold-lite); stroke-width: 2; }
+.screen__mark path { fill: var(--gold-lite); }
+.js .screen.rv::before { opacity: 0; transform: scale(1.03); transition: opacity 1s var(--ease) .35s, transform 1.2s var(--ease) .35s; }
+.js .screen.rv.in::before { opacity: .55; transform: none; }
+.js .screen.rv .screen__mark circle { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease) .3s; }
+.js .screen.rv.in .screen__mark circle { stroke-dashoffset: 0; }
+.js .screen.rv .screen__mark path { opacity: 0; transform: translateX(-5px); transform-box: fill-box; transition: opacity .7s var(--ease) .95s, transform .9s var(--ease) .95s; }
+.js .screen.rv.in .screen__mark path { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .screen.rv::before { opacity: .55; transform: none; transition: none; }
+  .js .screen.rv .screen__mark circle { stroke-dashoffset: 0; transition: none; }
+  .js .screen.rv .screen__mark path { opacity: 1; transform: none; transition: none; }
+}
 .chapters { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 2rem; max-width: 1100px; }
 .chapters li { padding: 1.2rem 0; border-top: 3px solid var(--gold); }
 .chapters h3 { margin: .35rem 0 .4rem; font-size: 1.65rem; }
