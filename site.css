@@ -393,3 +393,13 @@ pre.code .n { color: var(--gold-lite); display: inline; padding: 0; }
 @media (max-width: 640px) { .sheet__head { grid-template-columns: minmax(0, 1fr); } .circuit-read { grid-template-columns: minmax(0, 1fr); } }
 .hero { overflow: hidden; }
 .matrix { overflow-x: auto; } @media (max-width: 640px) { .mtable th, .mtable td { padding: .65rem .5rem; } }
+
+/* wide charts: scroll sideways on phones so their labels stay readable */
+.chart-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: var(--gold) var(--sand); }
+.chart-hint { display: none; margin: .75rem 0 0; }
+@media (max-width: 700px) {
+  .chart-scroll .chart { min-width: 660px; }
+  .chart-scroll--gantt .chart { min-width: 760px; }
+  .chart-scroll { padding-bottom: .5rem; }
+  .chart-hint { display: block; }
+}
