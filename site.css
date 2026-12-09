@@ -377,9 +377,11 @@ pre.code .n { color: var(--gold-lite); display: inline; padding: 0; }
 .part .hit { fill: transparent; }
 .part:hover .hit, .part:focus-visible .hit { fill: rgba(195,154,58,.14); }
 .part.on .hit { fill: rgba(195,154,58,.24); stroke: var(--gold-ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.part:focus-visible .hit { stroke: var(--ink); stroke-width: 3; stroke-dasharray: none; }
 .circuit-read { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 1.5rem; align-items: start; border-top: 3px solid var(--ink); margin-top: 1rem; padding-top: 1rem; min-height: 6.5rem; }
 .circuit-read b { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1; display: block; }
 .circuit-read small { display: block; font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin-top: .4rem; }
+.circuit-read small .micro { text-transform: none; }
 .circuit-read p { margin: 0; }
 @media (max-width: 640px) { .circuit-read { grid-template-columns: 1fr; gap: .5rem; } }
 .circuit-scroll { overflow-x: auto; }

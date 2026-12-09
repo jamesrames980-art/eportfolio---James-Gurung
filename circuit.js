@@ -17,13 +17,23 @@
   const parts = Array.from(svg.querySelectorAll('.part'));
   const show = key => {
     const [id, name, text] = info[key];
-    out.innerHTML = '<div><b>' + id + '</b><small>' + name + '</small></div><p>' + text + '</p>';
-    parts.forEach(p => p.classList.toggle('on', p.dataset.part === key));
+    // Uppercase styling would turn the micro sign into a capital M, so keep it lowercase.
+    const label = name.replace(/µ/g, '<span class="micro">µ</span>');
+    out.innerHTML = '<div><b>' + id + '</b><small>' + label + '</small></div><p>' + text + '</p>';
+    parts.forEach(p => {
+      const on = p.dataset.part === key;
+      p.classList.toggle('on', on);
+      p.setAttribute('aria-pressed', String(on));
+    });
   };
   parts.forEach(p => {
     p.addEventListener('click', () => show(p.dataset.part));
     p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(p.dataset.part); } });
   });
   show('U1');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches && svg.pauseAnimations) svg.pauseAnimations();
+  // Reduced motion: freeze mid-cycle so every dot rests on the current path instead of at the origin.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches && svg.pauseAnimations) {
+    svg.pauseAnimations();
+    if (svg.setCurrentTime) svg.setCurrentTime(2);
+  }
 })();

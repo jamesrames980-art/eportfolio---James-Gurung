@@ -113,9 +113,10 @@
     <h3>The circuit</h3>
     <p>A drone carries electronics that need a steady 5 V, and the supply voltage is higher than that. My circuit steps it down with an LM2596 switching regulator, built around the four parts the chip needs: an input capacitor, an inductor, a catch diode and an output capacitor. Select any part to see what it does.</p>
     <figure class="circuit">
-      <div class="circuit-scroll"><svg viewBox="0 0 860 260" role="img" aria-labelledby="ckt-t ckt-d" id="ckt">
+      <div class="circuit-scroll"><svg viewBox="0 0 860 260" role="group" aria-labelledby="ckt-t" aria-describedby="ckt-d" id="ckt">
 <title id="ckt-t">James's 5 V step-down regulator schematic, redrawn</title>
 <desc id="ckt-d">A DC input J1 feeds a 470 microfarad input capacitor and the VIN pin of an LM2596T-5 regulator. The regulator's output passes a Schottky catch diode to ground and a 68 microhenry inductor to a 220 microfarad output capacitor and the two-pin output connector J2. The feedback pin connects to the output. The ON/OFF pin is tied to ground.</desc>
+<g class="drawing" aria-hidden="true">
 <path class="wire gnd" d="M66 110 H90 V205 H756 M774 128 H756 V205"/>
 <path class="wire" d="M66 80 H240"/>
 <path class="wire" d="M410 135 H440 V120 H550 q7.5 -16 15 0 q7.5 -16 15 0 q7.5 -16 15 0 q7.5 -16 15 0 H740 V100 H774"/>
@@ -146,15 +147,16 @@
 <circle class="dot" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s"><mpath href="#hot-out"/></animateMotion></circle>
 <circle class="dot" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#hot-out"/></animateMotion></circle>
 </g>
-<g class="part" data-part="J1" tabindex="0" role="button" aria-label="J1, DC input"><rect class="hit" x="18" y="44" width="64" height="104" rx="4"/></g>
-<g class="part" data-part="C1" tabindex="0" role="button" aria-label="C1, 470 microfarad input capacitor"><rect class="hit" x="128" y="94" width="96" height="70" rx="4"/></g>
-<g class="part" data-part="U1" tabindex="0" role="button" aria-label="U1, LM2596T-5 regulator"><rect class="hit" x="242" y="14" width="166" height="144" rx="4"/></g>
-<g class="part" data-part="ON" tabindex="0" role="button" aria-label="ON/OFF pin tied to ground"><rect class="hit" x="226" y="140" width="14" height="60" rx="4"/></g>
-<g class="part" data-part="FB" tabindex="0" role="button" aria-label="FB, feedback line"><rect class="hit" x="440" y="12" width="214" height="26" rx="4"/></g>
-<g class="part" data-part="D1" tabindex="0" role="button" aria-label="D1, Schottky catch diode"><rect class="hit" x="488" y="140" width="110" height="54" rx="4"/></g>
-<g class="part" data-part="L1" tabindex="0" role="button" aria-label="L1, 68 microhenry inductor"><rect class="hit" x="545" y="60" width="72" height="72" rx="4"/></g>
-<g class="part" data-part="C2" tabindex="0" role="button" aria-label="C2, 220 microfarad output capacitor"><rect class="hit" x="618" y="125" width="122" height="40" rx="4"/></g>
-<g class="part" data-part="J2" tabindex="0" role="button" aria-label="J2, 5 volt output"><rect class="hit" x="776" y="70" width="80" height="96" rx="4"/></g>
+</g>
+<g class="part" data-part="J1" tabindex="0" role="button" aria-pressed="false" aria-label="J1, DC input"><rect class="hit" x="18" y="44" width="64" height="104" rx="4"/></g>
+<g class="part" data-part="C1" tabindex="0" role="button" aria-pressed="false" aria-label="C1, 470 microfarad input capacitor"><rect class="hit" x="128" y="94" width="96" height="70" rx="4"/></g>
+<g class="part" data-part="U1" tabindex="0" role="button" aria-pressed="false" aria-label="U1, LM2596T-5 regulator"><rect class="hit" x="242" y="14" width="166" height="144" rx="4"/></g>
+<g class="part" data-part="ON" tabindex="0" role="button" aria-pressed="false" aria-label="ON/OFF pin tied to ground"><rect class="hit" x="226" y="140" width="14" height="60" rx="4"/></g>
+<g class="part" data-part="FB" tabindex="0" role="button" aria-pressed="false" aria-label="FB, feedback line"><rect class="hit" x="440" y="12" width="214" height="26" rx="4"/></g>
+<g class="part" data-part="D1" tabindex="0" role="button" aria-pressed="false" aria-label="D1, Schottky catch diode"><rect class="hit" x="488" y="140" width="110" height="54" rx="4"/></g>
+<g class="part" data-part="L1" tabindex="0" role="button" aria-pressed="false" aria-label="L1, 68 microhenry inductor"><rect class="hit" x="545" y="60" width="72" height="72" rx="4"/></g>
+<g class="part" data-part="C2" tabindex="0" role="button" aria-pressed="false" aria-label="C2, 220 microfarad output capacitor"><rect class="hit" x="618" y="125" width="122" height="40" rx="4"/></g>
+<g class="part" data-part="J2" tabindex="0" role="button" aria-pressed="false" aria-label="J2, 5 volt output"><rect class="hit" x="776" y="70" width="80" height="96" rx="4"/></g>
 </svg></div>
       <p class="hint chart-hint" aria-hidden="true">Scroll sideways for the full schematic →</p>
       <div class="circuit-read" id="ckt-read" aria-live="polite"></div>
