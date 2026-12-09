@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<a class="skip" href="#about">Skip to my background</a>
+<a class="skip" href="#monitor">Skip to my background</a>
 <nav class="rail" aria-label="Page sheets">
   <div class="rail__read" aria-hidden="true"><b>00</b>SHEET</div>
-  <div class="rail__track"><div class="rail__fill"><div class="rail__flow"></div></div><a class="rail__node" href="#about" data-for="about" aria-label="Sheet 01: background">01</a><a class="rail__node" href="#skills" data-for="skills" aria-label="Sheet 02: skills">02</a><a class="rail__node" href="#monitor" data-for="monitor" aria-label="Sheet 03: smart current monitor">03</a><a class="rail__node" href="#contact" data-for="contact" aria-label="Sheet 04: projects and contact">04</a></div>
+  <div class="rail__track"><div class="rail__fill"><div class="rail__flow"></div></div><a class="rail__node" href="#monitor" data-for="monitor" aria-label="Section 01: background, smart current monitor">01</a><a class="rail__node" href="#skills" data-for="skills" aria-label="Section 02: skills">02</a><a class="rail__node" href="#contact" data-for="contact" aria-label="Section 03: beyond the bench and contact">03</a></div>
 </nav>
 <main>
 <header class="hero about-hero">
@@ -27,41 +27,17 @@
       <h1><span>James</span><span class="cy">Gurung</span></h1>
       <p class="lede" style="margin-top:1.5rem">First-year engineering student at UBC Okanagan. <span class="fill">One line on what kind of engineer you want to be.</span></p>
       <div class="ends" style="margin-top:1.75rem">
-        <a class="go" href="project.html">See my design project <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
-        <a class="go go--line" href="#monitor">Smart current monitor</a>
+        <a class="go" href="#monitor">See my current monitor <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
       </div>
     </div>
     <figure class="frame headshot"><span class="fill">Headshot to add</span></figure>
   </div>
 </header>
 
-<section class="sheet" id="about" aria-labelledby="h-a1">
-  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">01</div><div><span class="sheet__tag">Sheet 01 of 04 · Background</span><h2 id="h-a1">Why engineering</h2></div></div>
-  <div class="sheet__body">
-    <p class="lede"><span class="fill">Two or three sentences in your words: where you grew up, and the moment or person that pointed you toward engineering.</span></p>
-    <p>Before university I coached soccer, which meant explaining the same plan to players and to their parents in two very different ways. I still use that every week: my design team needed someone to line up five timetables and keep our TA informed, and that was me.</p>
-    <h3>Where I'm heading</h3>
-    <p><span class="fill">One or two sentences: the field or kind of work you want after graduating, and why.</span></p>
-  </div>
-</section>
-
-<section class="sheet" id="skills" aria-labelledby="h-a2">
-  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">02</div><div><span class="sheet__tag">Sheet 02 of 04 · Skills</span><h2 id="h-a2">What I bring to a team</h2></div></div>
-  <div class="sheet__body">
-    <ul class="roles">
-      <li><b>Planning</b><span>Work breakdowns, Gantt charts and critical-path analysis from APSC 169. I wrote the implementation team plan for our pilot.</span></li>
-      <li><b>Risk</b><span>Identified and rated nine risks for our clay irrigation design and wrote a mitigation for each high and extreme one.</span></li>
-      <li><b>Hardware</b><span>Arduino, current sensing and I2C displays, from building my own current monitor. See sheet 03.</span></li>
-      <li><b>Analysis</b><span>Statics, linear algebra, engineering analysis and matter and energy this year. Excel for data and decision matrices.</span></li>
-      <li><b>People</b><span>Coaching, TA communication and running team schedules.</span></li>
-    </ul>
-  </div>
-</section>
-
 <section class="sheet" id="monitor" aria-labelledby="h-a3">
-  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">03</div><div><span class="sheet__tag">Sheet 03 of 04 · Personal build · Jan to Jun 2026</span><h2 id="h-a3">Smart current monitor</h2></div></div>
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">01</div><div><span class="sheet__tag">Background · Personal build · Jan to Jun 2026</span><h2 id="h-a3">Where it started: a smart current monitor</h2></div></div>
   <div class="sheet__body">
-    <p class="lede">An Arduino Uno reads an ACS712 current sensor and shows the current on a 16×2 LCD. It took four versions to get from a blank screen to a reading I could trust.</p>
+    <p class="lede">Before I started engineering, I built a current monitor: an Arduino Uno reads an ACS712 current sensor and shows the current on a 16×2 LCD. It took four versions to get from a blank screen to a reading I could trust.</p>
     <p><span class="fill">One or two sentences: why you built it and what you wanted to measure.</span></p>
     <div class="lcd-wrap">
       <figure>
@@ -121,15 +97,29 @@
   </div>
 </section>
 
-<section class="sheet" id="contact" aria-labelledby="h-a4">
-  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">04</div><div><span class="sheet__tag">Sheet 04 of 04 · Projects and contact</span><h2 id="h-a4">Other work, and how to reach me</h2></div></div>
+<section class="sheet" id="skills" aria-labelledby="h-a2">
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">02</div><div><span class="sheet__tag">Skills</span><h2 id="h-a2">What I bring to a team</h2></div></div>
   <div class="sheet__body">
     <ul class="roles">
-      <li><b>APSC 169</b><span><a href="project.html">Watering from below</a>: buried clay pipe irrigation for Okanagan farms in drought. Team of five, three prototypes.</span></li>
-      <li><b>APSC 176</b><span>Research proposal on smart EV charging and the load it puts on neighbourhood transformers in the Netherlands. <span class="fill">Link to add</span></span></li>
-      <li><b>Aerospace</b><span>Member of the UBC Okanagan Aerospace Design Team. <span class="fill">Your role and what the team is building</span></span></li>
+      <li><b>Hardware</b><span>Wiring an Arduino Uno to a current sensor and an I2C display on a breadboard.</span></li>
+      <li><b>Code</b><span>Arduino C++: reading analog inputs, converting them to real units, and printing to an LCD and the serial monitor for debugging.</span></li>
+      <li><b>Debugging</b><span>Tracing a jumpy reading to sensor noise, re-measuring the zero point, and filtering it out with a dead band.</span></li>
+      <li><b>Tools</b><span>Arduino IDE and Excel.</span></li>
+      <li><b>People</b><span>Coaching soccer: explaining the same plan to players and to their parents in two very different ways.</span></li>
     </ul>
-    <p style="margin-top:2rem">Outside class I play soccer and music. I'm glad to talk about any of the work on this site.</p>
+  </div>
+</section>
+
+
+
+<section class="sheet" id="contact" aria-labelledby="h-a4">
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">03</div><div><span class="sheet__tag">Beyond the bench</span><h2 id="h-a4">What's next, and how to reach me</h2></div></div>
+  <div class="sheet__body">
+    <ul class="roles">
+      <li><b>Aerospace</b><span>Member of the UBC Okanagan Aerospace Design Team. <span class="fill">Your role and what the team is building</span></span></li>
+      <li><b>Heading</b><span><span class="fill">One or two sentences: the field or kind of work you want after graduating, and why.</span></span></li>
+      <li><b>Outside</b><span>Soccer and music.</span></li>
+    </ul>
     <div class="ends">
       <span class="go fill">Email to add</span>
       <span class="go go--line fill">LinkedIn to add</span>
