@@ -513,3 +513,5 @@ pre.code .n { color: var(--gold-lite); display: inline; padding: 0; }
 @media (max-width: 820px) { .stake__grid { grid-template-columns: minmax(0, 1fr); } .stake-read { min-height: 8rem; } }
 @media (max-width: 520px) { .stake-scroll { overflow-x: auto; } .stake-scroll svg { min-width: 460px; } }
 @media (min-width: 521px) { .stake .chart-hint { display: none; } }
+.screen video { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; background: var(--ink); object-fit: contain; }
+.screen--live::before { display: none; }
