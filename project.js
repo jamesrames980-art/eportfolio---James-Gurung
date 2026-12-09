@@ -152,6 +152,48 @@
     const io = new IntersectionObserver(es => es.forEach(e => svg.classList.toggle('seeping', e.isIntersecting)), { threshold: 0.3 });
     io.observe(svg);
   }
+  /* ---------- sketch strip: arrow buttons and a position readout ---------- */
+  const strip = document.querySelector('.strip');
+  const hint = strip && strip.nextElementSibling;
+  if (strip && hint && hint.classList.contains('hint')) {
+    const cards = Array.from(strip.children);
+    const pad = n => String(n).padStart(2, '0');
+    const bar = document.createElement('div');
+    bar.className = 'strip-nav';
+    bar.innerHTML = '<span class="strip-nav__count" aria-hidden="true"></span>' +
+      '<button type="button" class="strip-nav__btn" aria-label="Previous sketches"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>' +
+      '<button type="button" class="strip-nav__btn" aria-label="Next sketches"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>';
+    hint.replaceWith(bar);
+    bar.prepend(hint);
+    const count = bar.querySelector('.strip-nav__count');
+    const [prev, next] = bar.querySelectorAll('button');
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const page = dir => {
+      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : strip.clientWidth;
+      const per = Math.max(1, Math.floor((strip.clientWidth + 1) / step));
+      strip.scrollBy({ left: dir * per * step, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    prev.addEventListener('click', () => page(-1));
+    next.addEventListener('click', () => page(1));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const box = strip.getBoundingClientRect();
+      const seen = cards.map((c, i) => [c.getBoundingClientRect(), i]).filter(([r]) => r.left >= box.left - 2 && r.right <= box.right + 2).map(([, i]) => i + 1);
+      if (seen.length) {
+        const a = seen[0], b = seen[seen.length - 1];
+        count.textContent = (a === b ? pad(a) : pad(a) + '–' + pad(b)) + ' / ' + pad(cards.length);
+      }
+      const max = strip.scrollWidth - strip.clientWidth;
+      prev.disabled = strip.scrollLeft <= 8;
+      next.disabled = strip.scrollLeft >= max - 8;
+    };
+    const on = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    strip.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    update();
+  }
+
   /* ---------- risk matrix (Report 4, Figure 8): heat sweep and chip-to-plan links ---------- */
   const alarm = document.querySelector('.alarm');
   const mitig = document.querySelector('.mitig');

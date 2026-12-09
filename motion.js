@@ -87,7 +87,22 @@
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(el => io.observe(el));
+    // cards in a sideways strip reveal together when the strip scrolls into view,
+    // so cards further along are already in place when the reader scrolls sideways
+    const strips = new Set();
+    items.forEach(el => { const s = el.parentElement.closest('.strip'); if (s) strips.add(s); else io.observe(el); });
+    const so = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const box = e.target.getBoundingClientRect();
+      let k = 0;
+      e.target.querySelectorAll(':scope > .rv').forEach(c => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--i', r.left < box.right && r.right > box.left ? k++ : 0);
+        c.classList.add('in');
+      });
+      so.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    strips.forEach(s => so.observe(s));
   }
 
   /* count-up numbers: <b data-count> keeps its own text as the final value */
