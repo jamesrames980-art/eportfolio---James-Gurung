@@ -181,9 +181,9 @@
         <button class="btn" type="button" data-preset="equal" aria-pressed="false">Equal weights</button>
         <p class="status" id="matrix-status" aria-live="polite">Weights rescale to 100%</p>
       </div>
-      <table class="mtable">
-        <thead><tr><th scope="col" style="text-align:left">Solution</th><th scope="col">C1<br>days</th><th scope="col">C2<br>$/yr</th><th scope="col">C3<br>L/kg</th><th scope="col">C4<br>CO₂e</th><th scope="col">C5<br>$</th><th scope="col" style="text-align:left">Weighted score</th><th scope="col">Rank</th></tr></thead>
-        <tbody id="matrix-body"></tbody>
+      <table class="mtable" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" style="text-align:left">Solution</th><th scope="col" role="columnheader">C1<br>days</th><th scope="col" role="columnheader">C2<br>$/yr</th><th scope="col" role="columnheader">C3<br>L/kg</th><th scope="col" role="columnheader">C4<br>CO₂e</th><th scope="col" role="columnheader">C5<br>$</th><th scope="col" role="columnheader" style="text-align:left">Weighted score</th><th scope="col" role="columnheader">Rank</th></tr></thead>
+        <tbody id="matrix-body" role="rowgroup"></tbody>
       </table>
       <p class="mcap"><b>FIG 12</b>Weighted decision matrix, Report 3, Table 6. Scores: 1 is poor, 5 is best. Weighted score = sum of score × weight. Clay piping with our weights: 0.07×5 + 0.23×4 + 0.33×5 + 0.14×4 + 0.23×4 = 4.40.</p>
     </div>

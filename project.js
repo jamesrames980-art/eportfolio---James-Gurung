@@ -71,9 +71,10 @@
   if (tbody && sliders.length === 5) {
     const rows = solutions.map(([name, s]) => {
       const tr = document.createElement('tr');
-      tr.innerHTML = '<th scope="row">' + name + '</th>' +
-        s.map(v => '<td><span class="sc" data-v="' + v + '">' + v + '</span></td>').join('') +
-        '<td class="total"><div class="bar"><span></span><output>0</output></div></td><td class="rank">0</td>';
+      tr.setAttribute('role', 'row');
+      tr.innerHTML = '<th scope="row" role="rowheader">' + name + '</th>' +
+        s.map(v => '<td role="cell"><span class="sc" data-v="' + v + '">' + v + '</span></td>').join('') +
+        '<td class="total" role="cell"><div class="bar"><span></span><output>0</output></div></td><td class="rank" role="cell">0</td>';
       tbody.appendChild(tr);
       return { name, s, tr, bar: tr.querySelector('.bar span'), out: tr.querySelector('output'), rank: tr.querySelector('.rank') };
     });
@@ -94,7 +95,7 @@
         const tied = sorted.filter(x => x.score.toFixed(2) === key).length > 1;
         r.rank.textContent = rank + (tied ? '=' : '');
         r.out.textContent = r.score.toFixed(2);
-        r.bar.style.width = (r.score / 5 * 8) + 'rem';
+        r.bar.style.width = 'calc(var(--bar-max, 8rem) * ' + (r.score / 5).toFixed(4) + ')';
         r.tr.classList.toggle('lead', i === 0);
         tbody.appendChild(r.tr);
       });

@@ -222,7 +222,28 @@ figure { margin: 0; }
 .mtable .rank { font-family: var(--display); font-size: 1.6rem; }
 .mcap { font-size: .95rem; color: var(--ink-2); padding: .9rem 1rem; margin: 0; max-width: none; }
 .mcap b { font-weight: 800; color: var(--gold-ink); letter-spacing: .08em; margin-right: .45rem; font-size: .8rem; }
-@media (max-width: 640px) { .mtable thead th:nth-child(n+2):nth-child(-n+6), .mtable td:nth-child(n+2):nth-child(-n+6) { display: none; } .mtable .total { min-width: 0; } }
+/* Phones: each solution becomes a compact card row. Name and rank on top, then the five criterion scores (labelled C1 to C5 to match the faders) beside the weighted-score bar. Roles set in the markup keep the table semantics. */
+@media (max-width: 640px) {
+  .mtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .mtable, .mtable tbody { display: block; }
+  .mtable tbody tr { display: grid; grid-template-columns: repeat(5, 1.75rem) minmax(0, 1fr) auto; column-gap: .35rem; row-gap: .45rem; align-items: end; padding: .8rem .75rem .85rem; border-bottom: 1px solid var(--sand); }
+  .mtable tbody th, .mtable tbody td { display: block; padding: 0; border: 0; }
+  .mtable tbody th[scope="row"] { grid-column: 1 / 7; grid-row: 1; line-height: 1.3; }
+  .mtable td:nth-child(n+2):nth-child(-n+6) { grid-row: 2; display: grid; justify-items: center; gap: .2rem; }
+  .mtable td:nth-child(n+2):nth-child(-n+6)::before { font-size: .6rem; font-weight: 700; letter-spacing: .1em; color: var(--ink-2); }
+  .mtable td:nth-child(2)::before { content: "C1"; } .mtable td:nth-child(3)::before { content: "C2"; } .mtable td:nth-child(4)::before { content: "C3"; } .mtable td:nth-child(5)::before { content: "C4"; } .mtable td:nth-child(6)::before { content: "C5"; }
+  .mtable .sc { width: 1.75rem; height: 1.75rem; font-size: .9rem; }
+  .mtable .total { grid-column: 6; grid-row: 2; min-width: 0; padding-left: .35rem; align-self: center; margin-top: .9rem; }
+  .mtable .bar { gap: .45rem; --bar-max: 5.5rem; }
+  .mtable .bar span { flex-shrink: 0; }
+  .mtable .bar output { font-size: .9rem; }
+  .mtable .rank { grid-column: 7; grid-row: 1 / 3; align-self: center; text-align: right; min-width: 1.6rem; }
+}
+@media (max-width: 370px) {
+  .mtable .total { grid-column: 1 / 7; grid-row: 3; margin-top: 0; padding-left: 0; }
+  .mtable .bar { --bar-max: 9rem; }
+  .mtable .rank { grid-row: 1 / 4; }
+}
 
 .ttable { border-collapse: collapse; width: 100%; margin-top: 1.25rem; font-size: 1rem; }
 .ttable th, .ttable td { text-align: left; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--sand); vertical-align: top; }
