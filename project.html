@@ -153,6 +153,31 @@
     <h3>What growers use now</h3>
     <p>Sprinklers water on a timer whether the soil needs it or not. Drip lines run at one fixed rate. Smart irrigation and hydroponics work but cost too much for most farms. Nothing on the market was cheap, scalable and water-efficient at once.</p>
     <p class="need">The Okanagan needs a reliable, water-efficient way to keep fresh produce growing through drought.</p>
+    <h3>Who has a stake</h3>
+    <p>Before designing anything, we mapped who the problem touches. We rated eight groups on three questions. Can they affect the project? Is their claim recognized? Do they need action now? Growers, water authorities and the Syilx Okanagan Nation scored yes on all three. That is why our implementation plan in sheet 09 starts with Syilx consultation and ends with a grower deciding whether to scale up.</p>
+    <figure class="stake">
+      <div class="stake__grid">
+        <div class="stake-scroll"><svg id="stk" viewBox="60 20 560 520" role="group" aria-label="Stakeholder salience model. Select a group to read why it sits where it does.">
+          <circle class="ring ring--p" cx="250" cy="200" r="175"/>
+          <circle class="ring ring--l" cx="430" cy="200" r="175"/>
+          <circle class="ring ring--u" cx="340" cy="350" r="175"/>
+          <text class="ttl" x="150" y="100" text-anchor="middle">POWER</text>
+          <text class="ttl" x="530" y="100" text-anchor="middle">LEGITIMACY</text>
+          <text class="ttl" x="340" y="500" text-anchor="middle">URGENCY</text>
+          <g class="sh" data-k="syilx" tabindex="0" role="button"><text x="340" y="221" text-anchor="middle">Syilx Okanagan Nation</text></g>
+          <g class="sh" data-k="growers" tabindex="0" role="button"><text x="340" y="256" text-anchor="middle">Produce growers</text></g>
+          <g class="sh" data-k="water" tabindex="0" role="button"><text x="340" y="287" text-anchor="middle">Water authorities</text></g>
+          <g class="sh" data-k="gov" tabindex="0" role="button"><text x="340" y="118" text-anchor="middle">Local and</text><text x="340" y="135" text-anchor="middle">provincial</text><text x="340" y="152" text-anchor="middle">government</text></g>
+          <g class="sh" data-k="investors" tabindex="0" role="button"><text x="150" y="190" text-anchor="middle">External</text><text x="150" y="208" text-anchor="middle">investors</text></g>
+          <g class="sh" data-k="consumers" tabindex="0" role="button"><text x="530" y="190" text-anchor="middle">General</text><text x="530" y="208" text-anchor="middle">consumers</text></g>
+          <g class="sh" data-k="workers" tabindex="0" role="button"><text x="451" y="302" text-anchor="middle">Farm workers</text></g>
+          <g class="sh" data-k="residents" tabindex="0" role="button"><text x="437" y="331" text-anchor="middle">Food-insecure</text><text x="437" y="348" text-anchor="middle">residents</text></g>
+        </svg></div>
+        <p class="hint chart-hint" aria-hidden="true">Scroll sideways for the full diagram →</p>
+        <div class="stake-read" id="stk-read" aria-live="polite"><b>Produce growers</b><small>Power · Legitimacy · Urgency</small><p>They decide whether to adopt the solution, and drought and extreme weather cut their yields every year.</p></div>
+      </div>
+      <figcaption><b>FIG 01</b>Stakeholder salience model, from Report 2, Figure 4 and Table 4. Each circle is one attribute. Groups in the centre have all three. Select a name to see why it sits where it does.</figcaption>
+    </figure>
     <h3>Design requirements</h3>
     <ol class="reqs">
       <li>Supports crop production during drought</li><li>Meets food safety rules for produce</li><li>Lasts at least 5 years</li>
@@ -172,16 +197,16 @@
     <p class="lede">Our early notes leaned toward a modular smart farm with aquaponics. Before committing, we forced ourselves to generate options.</p>
     <p>We ran three rounds of C-Sketch: each of us drew an idea in 3 minutes, then passed the sheet on for the next person to change. No talking, only drawing. A brainstorming session followed. That gave us 25 ideas, and two more came later.</p>
     <div class="strip" tabindex="0" role="region" aria-label="Sketches from C-Sketch and brainstorming, scroll sideways">
-      <figure class="frame"><img class="dark" src="sketch-aquaponics.jpg" alt="Sketch of a fish tank piping water up to a raised planter of crops" width="917" height="505" loading="lazy"><figcaption><b>FIG 01</b>Aquaponics. Fish waste feeds the plants and the plants clean the water. The idea we started out favouring.</figcaption></figure>
-      <figure class="frame"><img class="dark" src="sketch-moisture-sensor.jpg" alt="Sketch of a moisture sensor in soil sending signals to a farmhouse" width="1000" height="453" loading="lazy"><figcaption><b>FIG 02</b>Wireless soil moisture sensor reporting to the farmhouse. C-Sketch round 1.</figcaption></figure>
-      <figure class="frame"><img class="dark" src="sketch-cone.jpg" alt="Sketch of a cone around a plant stem with a moisture sensor and thermometer" width="1000" height="518" loading="lazy"><figcaption><b>FIG 03</b>A cone that funnels water to the stem. Teammates added moisture and pH sensors during brainstorming.</figcaption></figure>
-      <figure class="frame"><img src="sketch-rain-basin.jpg" alt="Sketch of a funnel basin catching rain with a hose watering crops" width="1000" height="519" loading="lazy"><figcaption><b>FIG 04</b>Rain collection basin. Failed: drought removes the rain it needs.</figcaption></figure>
-      <figure class="frame"><img class="dark" src="sketch-raised-bed.jpg" alt="Sketch of a raised bed over a water reservoir with roots reaching down" width="1000" height="574" loading="lazy"><figcaption><b>FIG 05</b>Sub-irrigated raised bed. Water wicks up from a reservoir. Made the top 3.</figcaption></figure>
-      <figure class="frame"><img src="sketch-clay-pipe-first.jpg" alt="Sketch of a water channel running below a row of plants" width="1000" height="613" loading="lazy"><figcaption><b>FIG 06</b>The first sketch of water running under the root zone, from C-Sketch round 3. It became our final design.</figcaption></figure>
-      <figure class="frame"><img src="sketch-floating-farm.jpg" alt="Sketch of a farm platform floating on a lake" width="1000" height="377" loading="lazy"><figcaption><b>FIG 07</b>Floating farm on the lake. Failed: it does not support crops through drought.</figcaption></figure>
-      <figure class="frame"><img class="dark" src="sketch-trailer.jpg" alt="Sketch of a trailer with grow lights pulled by a truck" width="1000" height="301" loading="lazy"><figcaption><b>FIG 08</b>Mobile growing trailer. Failed: not practical for farms.</figcaption></figure>
-      <figure class="frame"><img src="sketch-fertilizer.jpg" alt="Sketch of fertilizer spray turning small carrots into large carrots" width="1000" height="406" loading="lazy"><figcaption><b>FIG 09</b>Fertilizer spray. Failed: it does not save water.</figcaption></figure>
-      <figure class="frame"><img src="sketch-ash-cover.jpg" alt="Photo of a tablet sketch showing a greenhouse, wildfire and a retractable crop cover" width="787" height="1002" loading="lazy" style="object-fit:cover;object-position:center 70%"><figcaption><b>FIG 10</b>Smoke-triggered cover to keep wildfire ash off crops. Failed: it solves fire, not drought.</figcaption></figure>
+      <figure class="frame"><img class="dark" src="sketch-aquaponics.jpg" alt="Sketch of a fish tank piping water up to a raised planter of crops" width="917" height="505" loading="lazy"><figcaption><b>FIG 02</b>Aquaponics. Fish waste feeds the plants and the plants clean the water. The idea we started out favouring.</figcaption></figure>
+      <figure class="frame"><img class="dark" src="sketch-moisture-sensor.jpg" alt="Sketch of a moisture sensor in soil sending signals to a farmhouse" width="1000" height="453" loading="lazy"><figcaption><b>FIG 03</b>Wireless soil moisture sensor reporting to the farmhouse. C-Sketch round 1.</figcaption></figure>
+      <figure class="frame"><img class="dark" src="sketch-cone.jpg" alt="Sketch of a cone around a plant stem with a moisture sensor and thermometer" width="1000" height="518" loading="lazy"><figcaption><b>FIG 04</b>A cone that funnels water to the stem. Teammates added moisture and pH sensors during brainstorming.</figcaption></figure>
+      <figure class="frame"><img src="sketch-rain-basin.jpg" alt="Sketch of a funnel basin catching rain with a hose watering crops" width="1000" height="519" loading="lazy"><figcaption><b>FIG 05</b>Rain collection basin. Failed: drought removes the rain it needs.</figcaption></figure>
+      <figure class="frame"><img class="dark" src="sketch-raised-bed.jpg" alt="Sketch of a raised bed over a water reservoir with roots reaching down" width="1000" height="574" loading="lazy"><figcaption><b>FIG 06</b>Sub-irrigated raised bed. Water wicks up from a reservoir. Made the top 3.</figcaption></figure>
+      <figure class="frame"><img src="sketch-clay-pipe-first.jpg" alt="Sketch of a water channel running below a row of plants" width="1000" height="613" loading="lazy"><figcaption><b>FIG 07</b>The first sketch of water running under the root zone, from C-Sketch round 3. It became our final design.</figcaption></figure>
+      <figure class="frame"><img src="sketch-floating-farm.jpg" alt="Sketch of a farm platform floating on a lake" width="1000" height="377" loading="lazy"><figcaption><b>FIG 08</b>Floating farm on the lake. Failed: it does not support crops through drought.</figcaption></figure>
+      <figure class="frame"><img class="dark" src="sketch-trailer.jpg" alt="Sketch of a trailer with grow lights pulled by a truck" width="1000" height="301" loading="lazy"><figcaption><b>FIG 09</b>Mobile growing trailer. Failed: not practical for farms.</figcaption></figure>
+      <figure class="frame"><img src="sketch-fertilizer.jpg" alt="Sketch of fertilizer spray turning small carrots into large carrots" width="1000" height="406" loading="lazy"><figcaption><b>FIG 10</b>Fertilizer spray. Failed: it does not save water.</figcaption></figure>
+      <figure class="frame"><img src="sketch-ash-cover.jpg" alt="Photo of a tablet sketch showing a greenhouse, wildfire and a retractable crop cover" width="787" height="1002" loading="lazy" style="object-fit:cover;object-position:center 70%"><figcaption><b>FIG 11</b>Smoke-triggered cover to keep wildfire ash off crops. Failed: it solves fire, not drought.</figcaption></figure>
     </div>
     <p class="hint" aria-hidden="true">Scroll sideways for all 10 sketches →</p>
     <figure class="frame wide">
@@ -189,7 +214,7 @@
         <li><b>Review</b><span>6 requirements</span></li><li><b>C-Sketch</b><span>3 rounds, 13 ideas</span></li><li><b>Brainstorm</b><span>12 ideas</span></li><li><b>Compile</b><span>25 ideas</span></li>
         <li class="hot"><b>Screen</b><span>21 fail, 4 pass</span></li><li><b>Second pass</b><span>+2 ideas, both pass</span></li><li><b>Rank</b><span>6 solutions</span></li><li class="hot"><b>Shortlist</b><span>6 to the matrix</span></li>
       </ol>
-      <figcaption><b>FIG 11</b>Our ideation process, from requirements to a shortlist of six. Redrawn from Report 3, Figure 1.</figcaption>
+      <figcaption><b>FIG 12</b>Our ideation process, from requirements to a shortlist of six. Redrawn from Report 3, Figure 1.</figcaption>
     </figure>
   </div>
 </section>
@@ -228,7 +253,7 @@
         <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" style="text-align:left">Solution</th><th scope="col" role="columnheader">C1<br>days</th><th scope="col" role="columnheader">C2<br>$/yr</th><th scope="col" role="columnheader">C3<br>L/kg</th><th scope="col" role="columnheader">C4<br>CO₂e</th><th scope="col" role="columnheader">C5<br>$</th><th scope="col" role="columnheader" style="text-align:left">Weighted score</th><th scope="col" role="columnheader">Rank</th></tr></thead>
         <tbody id="matrix-body" role="rowgroup"></tbody>
       </table>
-      <p class="mcap"><b>FIG 12</b>Weighted decision matrix, Report 3, Table 6. Scores: 1 is poor, 5 is best. Weighted score = sum of score × weight. Clay piping with our weights: 0.07×5 + 0.23×4 + 0.33×5 + 0.14×4 + 0.23×4 = 4.40.</p>
+      <p class="mcap"><b>FIG 13</b>Weighted decision matrix, Report 3, Table 6. Scores: 1 is poor, 5 is best. Weighted score = sum of score × weight. Clay piping with our weights: 0.07×5 + 0.23×4 + 0.33×5 + 0.14×4 + 0.23×4 = 4.40.</p>
     </div>
     <figure class="frame wide">
       <div class="chart-scroll chart-scroll--sens" tabindex="0" role="region" aria-label="Sensitivity chart, scroll sideways on small screens">
@@ -366,7 +391,7 @@
 <circle cx="102.1" cy="308" r="4" fill="#fffdf8" stroke="#15120e" stroke-width="2"/>
 <circle cx="102.1" cy="308" r="6" fill="#15120e"/>
 </svg>
-      <figcaption><b>FIG 13</b>Sensitivity analysis. Filled dot: our weights. Open dots: equal weights, water at 50%, costs at 35%, emissions at 35% and a lower raised-bed cost. Clay piping ranked first every time, because it scores equal to or higher than every other option on all five criteria.</figcaption>
+      <figcaption><b>FIG 14</b>Sensitivity analysis. Filled dot: our weights. Open dots: equal weights, water at 50%, costs at 35%, emissions at 35% and a lower raised-bed cost. Clay piping ranked first every time, because it scores equal to or higher than every other option on all five criteria.</figcaption>
     </figure>
     <h3>Testing the top three before prototyping</h3>
     <table class="ttable">
@@ -377,7 +402,7 @@
         <tr><td>Sub-irrigated raised bed</td><td>Farms are small enough for raised beds</td><td class="no">No: Okanagan farms are mostly large fields</td></tr>
       </tbody>
     </table>
-    <figure class="frame wide" style="max-width:780px"><img src="top3-sketches.jpg" alt="Three cross-section sketches: clay pipe under a plant, clay pipe under mulch, and a raised bed over a water reservoir" width="1380" height="452" loading="lazy"><figcaption><b>FIG 14</b>Low-fidelity sketches of the top three. Clay piping went forward to prototyping.</figcaption></figure>
+    <figure class="frame wide" style="max-width:780px"><img src="top3-sketches.jpg" alt="Three cross-section sketches: clay pipe under a plant, clay pipe under mulch, and a raised bed over a water reservoir" width="1380" height="452" loading="lazy"><figcaption><b>FIG 15</b>Low-fidelity sketches of the top three. Clay piping went forward to prototyping.</figcaption></figure>
   </div>
 </section>
 
@@ -427,7 +452,7 @@
         <ul class="dims"><li><b>75</b>mm bore</li><li><b>300</b>mm deep</li><li><b>340</b>mm per segment</li><li><b>2.2</b>kg, laid by hand</li></ul>
       </div>
     </div>
-    <figure class="frame wide" style="max-width:520px"><img src="prototype1-dimensions.png" alt="Drawing of one clay pipe segment in soil with dimensions: inside 75, wall 12, outside 99, bell outside 122, bell 40, laying length 300, overall 340, 300 deep to top of pipe" width="795" height="833" loading="lazy"><figcaption><b>FIG 15</b>Prototype 1: the dimensioned segment, 300 mm plus a 40 mm sleeve joint. Water seeps out mostly at the joints, so crops are planted over them. The 75 mm bore comes from irrigation trials in Zimbabwe.</figcaption></figure>
+    <figure class="frame wide" style="max-width:520px"><img src="prototype1-dimensions.png" alt="Drawing of one clay pipe segment in soil with dimensions: inside 75, wall 12, outside 99, bell outside 122, bell 40, laying length 300, overall 340, 300 deep to top of pipe" width="795" height="833" loading="lazy"><figcaption><b>FIG 16</b>Prototype 1: the dimensioned segment, 300 mm plus a 40 mm sleeve joint. Water seeps out mostly at the joints, so crops are planted over them. The 75 mm bore comes from irrigation trials in Zimbabwe.</figcaption></figure>
   </div>
 </section>
 
@@ -438,21 +463,21 @@
     <h3>Prototype 2: a hand-made clay pipe</h3>
     <p>We wrapped modelling clay around a foil-covered cylinder, baked it, and fitted two pieces together by the sleeve joint. The joint fit snugly with small gaps and nothing cracked under hand pressure. The bore came out uneven, and modelling clay doesn't let water through, so we couldn't test seepage with it.</p>
     <div class="duo">
-      <figure class="frame"><img src="prototype2-clay-pipe.jpg" alt="Three photos of a brown modelling-clay pipe made of two pieces joined by a sleeve" width="701" height="538" loading="lazy"><figcaption><b>FIG 16</b>Prototype 2: two baked clay segments joined at the sleeve.</figcaption></figure>
+      <figure class="frame"><img src="prototype2-clay-pipe.jpg" alt="Three photos of a brown modelling-clay pipe made of two pieces joined by a sleeve" width="701" height="538" loading="lazy"><figcaption><b>FIG 17</b>Prototype 2: two baked clay segments joined at the sleeve.</figcaption></figure>
       <div>
         <table class="ttable" style="margin-top:0">
           <thead><tr><th scope="col">Test</th><th scope="col">Expected</th><th scope="col">Measured</th></tr></thead>
           <tbody><tr><td>Stress</td><td>No cracks</td><td class="ok">No cracks</td></tr><tr><td>Joint fit</td><td>Tight, clean fit</td><td>Snug, small gaps</td></tr><tr><td>Bore shape</td><td>Round</td><td>Minor deformation</td></tr></tbody>
         </table>
-        <p class="mcap" style="padding:.8rem 0 0"><b>FIG 17</b>Prototype 2 test results. Report 4, Table 8.</p>
+        <p class="mcap" style="padding:.8rem 0 0"><b>FIG 18</b>Prototype 2 test results. Report 4, Table 8.</p>
       </div>
     </div>
     <h3>Prototype 3: the whole system</h3>
     <p>Prototype 2 told us nothing about how pipes meet the tank. We modelled the tank, a swappable stand and the pipe run in Onshape, then 3D printed them with 25 g of PLA for 58 cents. A taller stand gives more pressure. Every part fit, digitally and physically. We showed it to six people who knew nothing about the project, and all six understood how it works.</p>
     <div class="duo">
-      <figure class="frame"><img src="prototype3-cad-assembly.png" alt="Onshape assembly of a cylindrical water tank on a four-legged stand feeding an angled pipe" width="1200" height="849" loading="lazy"><figcaption><b>FIG 18</b>CAD assembly: tank, stand and pipe as separate modular parts.</figcaption></figure>
-      <figure class="frame"><img class="clear" src="prototype3-slicer.jpg" alt="3D printer slicer preview of the tank, stand and pipe parts on the build plate" width="466" height="372" loading="lazy"><figcaption><b>FIG 19</b>Sliced for printing. 25 g of PLA in total.</figcaption></figure>
-      <figure class="frame"><img src="prototype3-printed.jpg" alt="Photo of the printed blue tank, stand and pipe on a desk" width="500" height="666" loading="lazy"><figcaption><b>FIG 20</b>The printed model, used to explain the system to people outside the team.</figcaption></figure>
+      <figure class="frame"><img src="prototype3-cad-assembly.png" alt="Onshape assembly of a cylindrical water tank on a four-legged stand feeding an angled pipe" width="1200" height="849" loading="lazy"><figcaption><b>FIG 19</b>CAD assembly: tank, stand and pipe as separate modular parts.</figcaption></figure>
+      <figure class="frame"><img class="clear" src="prototype3-slicer.jpg" alt="3D printer slicer preview of the tank, stand and pipe parts on the build plate" width="466" height="372" loading="lazy"><figcaption><b>FIG 20</b>Sliced for printing. 25 g of PLA in total.</figcaption></figure>
+      <figure class="frame"><img src="prototype3-printed.jpg" alt="Photo of the printed blue tank, stand and pipe on a desk" width="500" height="666" loading="lazy"><figcaption><b>FIG 21</b>The printed model, used to explain the system to people outside the team.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -468,7 +493,7 @@
           <svg viewBox="0 0 220 210" aria-hidden="true"><rect width="220" height="210" fill="#d9c7a3"/><g stroke="#a88d63" stroke-width="1.4" fill="none"><path d="M0 60 L40 72 L70 40 M120 30 L150 70 L220 64 M10 150 L48 170 L60 210 M170 140 L200 180"/></g><ellipse cx="110" cy="118" rx="98" ry="84" fill="#3a6f8a" opacity=".2"/><path d="M70 52 H150 L140 178 H80 Z" fill="#b4532a"/><path d="M78 60 H142 L134 170 H86 Z" fill="#2a241b"/><path d="M81.5 93 H138.5 L134 170 H86 Z" fill="#3a6f8a"/><rect x="64" y="44" width="92" height="9" fill="#8a8a82"/><text x="110" y="200" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#7a5810">DRY SOIL</text></svg>
           <svg viewBox="0 0 220 210" aria-hidden="true"><rect width="220" height="210" fill="#6f5a3e"/><ellipse cx="110" cy="118" rx="62" ry="68" fill="#3a6f8a" opacity=".12"/><path d="M70 52 H150 L140 178 H80 Z" fill="#b4532a"/><path d="M78 60 H142 L134 170 H86 Z" fill="#2a241b"/><path d="M79 71 H141 L134 170 H86 Z" fill="#3a6f8a"/><rect x="64" y="44" width="92" height="9" fill="#8a8a82"/><text x="110" y="200" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#f5f0e6">WET SOIL</text></svg>
         </div>
-        <figcaption><b>FIG 21</b>Seepage test, one trial, read to the nearest half ounce. Water left in each pot after 15 hours, drawn to scale. The glow marks water that moved into the soil.</figcaption>
+        <figcaption><b>FIG 22</b>Seepage test, one trial, read to the nearest half ounce. Water left in each pot after 15 hours, drawn to scale. The glow marks water that moved into the soil.</figcaption>
       </figure>
       <dl class="gauges">
         <div><dt>Dry soil pot lost</dt><dd>1.5<small>oz of 5</small></dd></div>
@@ -496,7 +521,7 @@
           <div></div><div class="ax">1</div><div class="ax">2</div><div class="ax">3</div><div class="ax">4</div><div class="ax">5</div>
         </div>
         <div class="axcap"><span>↑ Likelihood</span><span>Severity →</span></div>
-        <figcaption class="mcap" style="padding:1rem 0 0"><b>FIG 22</b>Risk matrix, Report 4, Figure 8. Score = likelihood × severity. Dark red is extreme, orange high, yellow moderate, pale low.</figcaption>
+        <figcaption class="mcap" style="padding:1rem 0 0"><b>FIG 23</b>Risk matrix, Report 4, Figure 8. Score = likelihood × severity. Dark red is extreme, orange high, yellow moderate, pale low.</figcaption>
       </figure>
       <ul class="mitig">
         <li><span class="rid">R2</span><p><strong>Frost cracks the pipes.</strong> Drain sloped rows before frost, mulch over winter, and freeze-thaw test the fired clay (ASTM C67). <span class="shift">Extreme 16 → moderate 8</span></p></li>
@@ -581,11 +606,12 @@
 <rect x="140" y="378" width="16" height="12" rx="2" fill="rgba(21,18,14,.18)"/><text x="162" y="388" font-family="DM Sans, sans-serif" font-weight="600" font-size="13" fill="#5a5043">HAS SLACK</text>
 </svg></div>
       <p class="hint chart-hint" aria-hidden="true">Scroll sideways for the full chart →</p>
-      <figcaption><b>FIG 23</b>Implementation timeline, October 2027 to October 2028, redrawn from the Report 5 Gantt chart. Orange bars are the critical path. <a href="implementation-gantt.png">Full Gantt chart with subtasks</a>.</figcaption>
+      <figcaption><b>FIG 24</b>Implementation timeline, October 2027 to October 2028, redrawn from the Report 5 Gantt chart. Orange bars are the critical path. <a href="implementation-gantt.png">Full Gantt chart with subtasks</a>.</figcaption>
     </figure>
     <h3 id="my-role">What I did</h3>
     <ul class="roles">
       <li><b>Report 1</b><span>Wrote the problem statement and why it matters for Okanagan food supply.</span></li>
+      <li><b>Report 2</b><span><span class="fill">What I did in Report 2: to add</span></span></li>
       <li><b>Report 3</b><span>External communications lead with our TA. Worked on the ideation section and took part in every C-Sketch round.</span></li>
       <li><b>Report 4</b><span>Deliverable lead: planned the tasks, compiled the report and submitted it. Wrote the risk assessment, its matrix and the mitigation plan.</span></li>
       <li><b>Report 5</b><span>Wrote the implementation team structure: who builds, tests, installs and monitors the pilot. Minute-taker for the team.</span></li>
@@ -604,6 +630,7 @@
 <script src="draw.js" defer></script>
 <script src="rail.js" defer></script>
 <script src="project.js" defer></script>
+<script src="stake.js" defer></script>
 <script src="motion.js" defer></script>
 </body>
 </html>
