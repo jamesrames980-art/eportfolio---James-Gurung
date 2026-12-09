@@ -86,7 +86,9 @@ main { margin-left: var(--rail); }
 .hero__sub p { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; margin: 0; font-weight: 500; }
 .hero__schem { position: relative; flex: 1; display: flex; align-items: flex-end; margin-top: clamp(.75rem, 2.5vh, 2rem); overflow: hidden; border-top: 1px solid var(--sand); background: var(--beige); }
 .hero__schem svg { width: 100%; height: auto; display: block; }
-@media (max-width: 700px) { .hero__schem svg { min-width: 820px; } }
+/* phones get a narrower drawing of the same system, so every label stays readable */
+.hero__schem svg.hero__schem-n { display: none; }
+@media (max-width: 700px) { #hero-schem { display: none; } .hero__schem svg.hero__schem-n { display: block; } }
 
 .draw { stroke-dasharray: var(--len, 2000); stroke-dashoffset: var(--len, 2000); }
 .drawn .draw { animation: draw var(--dur, 1.6s) var(--ease) forwards; animation-delay: var(--d, 0s); }
