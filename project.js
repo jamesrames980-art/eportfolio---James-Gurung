@@ -151,4 +151,33 @@
     const io = new IntersectionObserver(es => es.forEach(e => svg.classList.toggle('seeping', e.isIntersecting)), { threshold: 0.3 });
     io.observe(svg);
   }
+  /* ---------- risk matrix (Report 4, Figure 8): heat sweep and chip-to-plan links ---------- */
+  const alarm = document.querySelector('.alarm');
+  const mitig = document.querySelector('.mitig');
+  if (alarm) {
+    // each cell sweeps in from low likelihood and severity toward the extreme corner
+    // grid is 6 columns: an axis label, then severity 1 to 5; rows run likelihood 5 down to 1
+    const kids = Array.from(alarm.children);
+    let chip = 0;
+    for (let i = 0; i < 30 && i < kids.length; i++) {
+      const el = kids[i], row = 5 - Math.floor(i / 6), col = i % 6;
+      if (col === 0) continue;
+      el.style.setProperty('--d', row + col);
+      el.querySelectorAll('.rid').forEach(r => r.style.setProperty('--k', chip++));
+    }
+  }
+  if (alarm && mitig) {
+    const chips = {};
+    alarm.querySelectorAll('.rid').forEach(c => { chips[c.textContent.trim()] = c; });
+    mitig.querySelectorAll('li').forEach(li => {
+      const tag = li.querySelector('.rid');
+      const c = tag && chips[tag.textContent.trim()];
+      if (!c) return;
+      const on = v => { alarm.classList.toggle('pick', v); c.classList.toggle('on', v); li.classList.toggle('on', v); };
+      [li, c].forEach(el => {
+        el.addEventListener('pointerenter', () => on(true));
+        el.addEventListener('pointerleave', () => on(false));
+      });
+    });
+  }
 })();
