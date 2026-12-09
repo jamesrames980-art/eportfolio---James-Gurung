@@ -5,97 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>James Gurung | Engineering ePortfolio</title>
 <meta name="description" content="James Gurung, first-year engineering student at UBC Okanagan. Background, skills, projects and contact.">
-<meta name="theme-color" content="#2f2a25">
-<link rel="preload" href="fonts/archivo-black.woff" as="font" type="font/woff" crossorigin>
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="preload" href="anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<a class="skip" href="#background">Skip to my background</a>
-
-<aside class="gauge" aria-hidden="true" data-max="300">
-  <div class="gauge__read"><b>0</b><span>mm deep</span></div>
-  <div class="gauge__scale"><div class="gauge__needle"></div></div>
-  <div class="gauge__unit">DEPTH MM</div>
-</aside>
-
+<a class="skip" href="#about">Skip to my background</a>
+<nav class="rail" aria-label="Page sheets">
+  <div class="rail__read" aria-hidden="true"><b>00</b>SHEET</div>
+  <div class="rail__track"><div class="rail__fill"><div class="rail__flow"></div></div><a class="rail__node" href="#about" data-for="about" aria-label="Sheet 01: background">01</a><a class="rail__node" href="#skills" data-for="skills" aria-label="Sheet 02: skills">02</a><a class="rail__node" href="#monitor" data-for="monitor" aria-label="Sheet 03: smart current monitor">03</a><a class="rail__node" href="#contact" data-for="contact" aria-label="Sheet 04: projects and contact">04</a></div>
+</nav>
 <main>
-  <header class="surface" data-from="0" data-to="0">
-    <div class="site-head">
-      <a class="site-head__name" href="index.html">James Gurung</a>
-      <nav aria-label="Site">
-        <a href="index.html" aria-current="page">About me</a>
-        <a href="project.html">Project</a>
-        <a href="reflection.html">Reflection</a>
-      </nav>
-    </div>
-    <div class="surface__body">
-      <div class="profile">
-        <div>
-          <h1 class="about-name">James Gurung</h1>
-          <p class="surface__need">First-year engineering student at UBC Okanagan. <span class="fill">One line on what kind of engineer you want to be.</span></p>
-          <p class="surface__meta">Bachelor of Applied Science · UBC Okanagan · Kelowna, B.C.</p>
-        </div>
-        <div class="headshot"><span class="fill">Headshot to add</span></div>
-      </div>
-    </div>
-  </header>
-  <div class="groundline" aria-hidden="true">
-    <svg viewBox="0 0 1200 42" preserveAspectRatio="none"><path d="M0 42 L0 30 C80 26 140 33 220 29 S380 24 460 31 S640 34 720 27 S900 25 980 32 S1120 30 1200 27 L1200 42Z" fill="#2f2a25"/></svg>
-    <a class="dig" href="#background"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Dig down</a>
+<header class="hero about-hero">
+  <div class="top">
+    <a class="top__name" href="index.html"><i></i>James Gurung</a>
+    <nav aria-label="Site"><a href="index.html" aria-current="page">About me</a><a href="project.html">Project</a><a href="reflection.html">Reflection</a></nav>
   </div>
-
-  <section class="stratum s-topsoil" id="background" data-from="0" data-to="100" aria-labelledby="h-bg">
-    <div class="log" aria-hidden="true"><span class="log__depth">0–100 mm</span><span class="log__name">Background</span></div>
-    <div class="body">
-      <h2 id="h-bg">Why engineering</h2>
-      <p class="lede"><span class="fill">Two or three sentences in your words: where you grew up, and the moment or person that pointed you toward engineering.</span></p>
-      <p>Before university I coached soccer, which meant explaining the same plan to players and to their parents in two very different ways. I still use that every week: my design team needed someone to line up five timetables and keep our TA informed, and that was me.</p>
-    </div>
-  </section>
-
-  <section class="stratum s-plough" id="skills" data-from="100" data-to="200" aria-labelledby="h-skills">
-    <div class="log" aria-hidden="true"><span class="log__depth">100–200 mm</span><span class="log__name">Skills</span></div>
-    <div class="body">
-      <h2 id="h-skills">What I bring to a team</h2>
-      <ul class="roles">
-        <li><b>Planning</b><span>Work breakdowns, Gantt charts and critical-path analysis from APSC 169. I wrote the implementation team plan for our pilot.</span></li>
-        <li><b>Risk</b><span>Identified and rated nine risks for our clay irrigation design and wrote a mitigation for each high and extreme one.</span></li>
-        <li><b>Analysis</b><span>Statics, linear algebra, engineering analysis and matter and energy this year. Excel for data and decision matrices.</span></li>
-        <li><b>People</b><span>Coaching, TA communication and running team schedules.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="stratum s-subsoil" id="work" data-from="200" data-to="260" aria-labelledby="h-work">
-    <div class="log" aria-hidden="true"><span class="log__depth">200–260 mm</span><span class="log__name">Work</span></div>
-    <div class="body">
-      <h2 id="h-work">Projects</h2>
-      <ul class="roles">
-        <li><b>APSC 169</b><span><a href="project.html">Watering from below</a>: buried clay pipe irrigation for Okanagan farms in drought. Team of five, three prototypes.</span></li>
-        <li><b>APSC 176</b><span>Research proposal on smart EV charging and the load it puts on neighbourhood transformers in the Netherlands. <span class="fill">Link to add</span></span></li>
-        <li><b>Aerospace</b><span>Member of the UBC Okanagan Aerospace Design Team. <span class="fill">Your role and what the team is building</span></span></li>
-      </ul>
-      <h3>Where I'm heading</h3>
-      <p><span class="fill">One or two sentences: the field or kind of work you want after graduating, and why.</span></p>
-    </div>
-  </section>
-
-  <section class="stratum s-rock" id="contact" data-from="260" data-to="300" aria-labelledby="h-contact">
-    <div class="log" aria-hidden="true"><span class="log__depth">260–300 mm</span><span class="log__name">Contact</span></div>
-    <div class="body">
-      <h2 id="h-contact">Get in touch</h2>
-      <p>Outside class I play soccer and music. I'm glad to talk about any of the work on this site.</p>
-      <div class="endlog">
-        <span class="go fill" style="cursor:default">Email to add</span>
-        <span class="go go--ghost fill" style="cursor:default">LinkedIn to add</span>
-        <a class="go go--ghost" href="project.html">See my design project</a>
+  <div class="hero__title about-grid" style="padding-bottom:3rem">
+    <div>
+      <h1><span>James</span><span class="cy">Gurung</span></h1>
+      <p class="lede" style="margin-top:1.5rem">First-year engineering student at UBC Okanagan. <span class="fill">One line on what kind of engineer you want to be.</span></p>
+      <div class="ends" style="margin-top:1.75rem">
+        <a class="go" href="project.html">See my design project <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <a class="go go--line" href="#monitor">Smart current monitor</a>
       </div>
     </div>
-  </section>
-  <footer class="foot">James Gurung · UBC Okanagan School of Engineering · ePortfolio, December 2026</footer>
-</main>
+    <figure class="frame headshot"><span class="fill">Headshot to add</span></figure>
+  </div>
+</header>
 
-<script src="js/gauge.js" defer></script>
+<section class="sheet" id="about" aria-labelledby="h-a1">
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">01</div><div><span class="sheet__tag">Sheet 01 of 04 · Background</span><h2 id="h-a1">Why engineering</h2></div></div>
+  <div class="sheet__body">
+    <p class="lede"><span class="fill">Two or three sentences in your words: where you grew up, and the moment or person that pointed you toward engineering.</span></p>
+    <p>Before university I coached soccer, which meant explaining the same plan to players and to their parents in two very different ways. I still use that every week: my design team needed someone to line up five timetables and keep our TA informed, and that was me.</p>
+    <h3>Where I'm heading</h3>
+    <p><span class="fill">One or two sentences: the field or kind of work you want after graduating, and why.</span></p>
+  </div>
+</section>
+
+<section class="sheet" id="skills" aria-labelledby="h-a2">
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">02</div><div><span class="sheet__tag">Sheet 02 of 04 · Skills</span><h2 id="h-a2">What I bring to a team</h2></div></div>
+  <div class="sheet__body">
+    <ul class="roles">
+      <li><b>Planning</b><span>Work breakdowns, Gantt charts and critical-path analysis from APSC 169. I wrote the implementation team plan for our pilot.</span></li>
+      <li><b>Risk</b><span>Identified and rated nine risks for our clay irrigation design and wrote a mitigation for each high and extreme one.</span></li>
+      <li><b>Hardware</b><span>Arduino, current sensing and I2C displays, from building my own current monitor. See sheet 03.</span></li>
+      <li><b>Analysis</b><span>Statics, linear algebra, engineering analysis and matter and energy this year. Excel for data and decision matrices.</span></li>
+      <li><b>People</b><span>Coaching, TA communication and running team schedules.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sheet" id="monitor" aria-labelledby="h-a3">
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">03</div><div><span class="sheet__tag">Sheet 03 of 04 · Personal build · Jan to Jun 2026</span><h2 id="h-a3">Smart current monitor</h2></div></div>
+  <div class="sheet__body">
+    <p class="lede">An Arduino Uno reads an ACS712 current sensor and shows the current on a 16×2 LCD. It took four versions to get from a blank screen to a reading I could trust.</p>
+    <p><span class="fill">One or two sentences: why you built it and what you wanted to measure.</span></p>
+    <div class="lcd-wrap">
+      <figure>
+        <div class="lcd" role="img" aria-label="Replica of the monitor's LCD showing Now 0.36 amps, Max 0.46 amps, SAFE">
+          <div class="lcd__glass"><div class="lcd__row" data-row="0"></div><div class="lcd__row" data-row="1"></div></div>
+        </div>
+        <figcaption class="lcd__cap">Replica LCD. Replays the readings in my June 5 video.</figcaption>
+      </figure>
+      <dl class="gauges">
+        <div><dt>Board</dt><dd style="font-size:1.9rem">Uno</dd></div>
+        <div><dt>Sensor</dt><dd style="font-size:1.9rem">ACS712<small>5 A</small></dd></div>
+        <div><dt>Sensitivity</dt><dd>185<small>mV per A</small></dd></div>
+        <div><dt>Display</dt><dd style="font-size:1.9rem">16×2<small>I2C, 0x27</small></dd></div>
+      </dl>
+    </div>
+
+    <div class="versions">
+      <article class="ver">
+        <div><div class="ver__id">V1</div><span class="ver__date">Jan 19 · sketch_jan19b</span></div>
+        <div>
+          <h3>Prove the screen works</h3>
+          <p>Before reading any current, I checked that the LCD talked to the Arduino over I2C. Two lines of text, nothing in the loop.</p>
+<pre class="code"><span><b class="k">LiquidCrystal_I2C</b> lcd(<b class="n">0x27</b>, <b class="n">16</b>, <b class="n">2</b>);</span><span> </span><span>lcd.setCursor(<b class="n">0</b>, <b class="n">0</b>);</span><span>lcd.print(<b class="n">"Hello!"</b>);</span><span>lcd.setCursor(<b class="n">0</b>, <b class="n">1</b>);</span><span>lcd.print(<b class="n">"LCD Works"</b>);</span></pre>
+        </div>
+      </article>
+      <article class="ver">
+        <div><div class="ver__id">V2</div><span class="ver__date">Jan 26 · sketch_jan26d</span></div>
+        <div>
+          <h3>Turn volts into amps</h3>
+          <p>The sensor outputs a voltage centred on 2.5 V that shifts by 0.185 V per amp. The Arduino reads it as a number from 0 to 1023, so the code converts that number to volts, then volts to amps, every half second.</p>
+<pre class="code"><span class="add"><b class="k">float</b> sensitivity = <b class="n">0.185</b>;   <b class="c">// ACS712-5A</b></span><span class="add"><b class="k">float</b> zeroCurrentVoltage = <b class="n">2.5</b>;</span><span> </span><span class="add"><b class="k">int</b> rawValue = analogRead(sensorPin);</span><span class="add"><b class="k">float</b> voltage = rawValue * (<b class="n">5.0</b> / <b class="n">1023.0</b>);</span><span class="add"><b class="k">float</b> current = (voltage - zeroCurrentVoltage) / sensitivity;</span><span> </span><span class="add">lcd.print(current, <b class="n">2</b>);</span><span class="add">delay(<b class="n">500</b>);</span></pre>
+          <div class="vids">
+            <figure class="frame"><video src="monitor-noise.mp4" poster="monitor-noise.jpg" muted loop playsinline controls preload="none" aria-label="LCD reading jumping between small values"></video><figcaption><b>FIG 01</b>Jan 28: the reading jumped between −0.04 and 0.07 A from one moment to the next.</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <article class="ver">
+        <div><div class="ver__id">V3</div><span class="ver__date">Jan 27 · sketch_jan27a</span></div>
+        <div>
+          <h3>Ignore the noise</h3>
+          <p>I re-measured the sensor's resting voltage as 2.48 V instead of 2.5 V, and added a dead band: any reading smaller than 0.30 A shows as zero. The circles are my own notes on the change.</p>
+<pre class="code"><span class="add"><b class="k">float</b> zeroCurrentVoltage = <b class="n">2.48</b>;</span><span class="add"><b class="k">float</b> noiseThreshold = <b class="n">0.30</b>;  <b class="c">// amps</b></span><span class="add"><b class="k">const int</b> samples = <b class="n">50</b>;</span><span> </span><span class="add"><b class="k">if</b> (abs(current) &lt; noiseThreshold) {</span><span class="add">  current = <b class="n">0</b>;</span><span class="add">}</span></pre>
+          <figure class="frame wide" style="max-width:560px"><img src="monitor-code-threshold.jpg" alt="Screenshot of the Arduino code with the noise threshold line and the if statement circled by hand" width="900" height="692" loading="lazy"><figcaption><b>FIG 02</b>The V3 sketch in the Arduino IDE, with my circles around the two changes.</figcaption></figure>
+        </div>
+      </article>
+      <article class="ver">
+        <div><div class="ver__id">V4</div><span class="ver__date">Jun 5</span></div>
+        <div>
+          <h3>Now, max and a status</h3>
+          <p>The last version shows the live current, the highest current it has seen, and a status word. This code is lost, so the video is the record of it.</p>
+          <div class="vids">
+            <figure class="frame"><video src="monitor-final.mp4" poster="monitor-final.jpg" muted loop playsinline controls preload="none" aria-label="LCD showing Now, Max and SAFE"></video><figcaption><b>FIG 03</b>Jun 5: the display reads Now 0.36 A, Max 0.46 A, SAFE.</figcaption></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="contact" aria-labelledby="h-a4">
+  <div class="sheet__head"><div class="sheet__no" aria-hidden="true">04</div><div><span class="sheet__tag">Sheet 04 of 04 · Projects and contact</span><h2 id="h-a4">Other work, and how to reach me</h2></div></div>
+  <div class="sheet__body">
+    <ul class="roles">
+      <li><b>APSC 169</b><span><a href="project.html">Watering from below</a>: buried clay pipe irrigation for Okanagan farms in drought. Team of five, three prototypes.</span></li>
+      <li><b>APSC 176</b><span>Research proposal on smart EV charging and the load it puts on neighbourhood transformers in the Netherlands. <span class="fill">Link to add</span></span></li>
+      <li><b>Aerospace</b><span>Member of the UBC Okanagan Aerospace Design Team. <span class="fill">Your role and what the team is building</span></span></li>
+    </ul>
+    <p style="margin-top:2rem">Outside class I play soccer and music. I'm glad to talk about any of the work on this site.</p>
+    <div class="ends">
+      <span class="go fill">Email to add</span>
+      <span class="go go--line fill">LinkedIn to add</span>
+    </div>
+  </div>
+</section>
+<footer class="foot">James Gurung · UBC Okanagan School of Engineering · ePortfolio, December 2026</footer>
+</main>
+<script src="rail.js" defer></script>
+<script src="lcd.js" defer></script>
 </body>
 </html>

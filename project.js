@@ -30,7 +30,7 @@
     [26, 'Mulched clay piping', 'pass', 'Pipes last 5 years; mulch is renewed as maintenance.', 'Second iteration (14 + 11)'],
     [27, 'Mulched sub-irrigated bed', 'pass', 'Bed lasts 5 years; mulch is renewed as maintenance.', 'Second iteration (7 + 11)'],
   ];
-  const list = document.getElementById('ideas');
+  const list = document.getElementById('idea-list');
   const readout = document.getElementById('idea-readout');
   if (list && readout) {
     ideas.forEach(([n, name, res, why, src]) => {
@@ -46,7 +46,7 @@
       b.addEventListener('click', () => {
         list.querySelectorAll('.idea[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false'));
         b.setAttribute('aria-pressed', 'true');
-        readout.innerHTML = '<b>Idea ' + n + ': ' + name + '.</b> ' + (res === 'pass' ? 'Passed. ' : 'Failed. ') + why + ' <span style="color:var(--soil-dim)">Source: ' + src + '.</span>';
+        readout.innerHTML = '<strong>Idea ' + n + ': ' + name + '.</strong> <span class="' + (res === 'pass' ? 'ok' : 'no') + '">' + (res === 'pass' ? 'PASSED' : 'FAILED') + '</span><br>' + why + ' <span class="muted">Source: ' + src + '.</span>';
       });
       li.appendChild(b);
       list.appendChild(li);
@@ -64,7 +64,7 @@
   ];
   const presets = { report: [7, 23, 33, 14, 23], equal: [20, 20, 20, 20, 20] };
   const tbody = document.getElementById('matrix-body');
-  const sliders = Array.from(document.querySelectorAll('.weight input'));
+  const sliders = Array.from(document.querySelectorAll('.fader input'));
   const status = document.getElementById('matrix-status');
   const presetBtns = Array.from(document.querySelectorAll('[data-preset]'));
   if (tbody && sliders.length === 5) {
@@ -83,7 +83,7 @@
     }
     function render(announce) {
       const w = weights();
-      sliders.forEach((inp, i) => { inp.closest('.weight').querySelector('output').textContent = Math.round(w[i] * 100) + '%'; });
+      sliders.forEach((inp, i) => { inp.closest('.fader').querySelector('output').textContent = Math.round(w[i] * 100) + '%'; });
       rows.forEach(r => { r.score = r.s.reduce((a, v, i) => a + v * w[i], 0); });
       const sorted = rows.slice().sort((a, b) => b.score - a.score);
       let rank = 0, prev = null;
@@ -93,11 +93,11 @@
         const tied = sorted.filter(x => x.score.toFixed(2) === key).length > 1;
         r.rank.textContent = rank + (tied ? '=' : '');
         r.out.textContent = r.score.toFixed(2);
-        r.bar.style.width = (r.score / 5 * 7) + 'rem';
+        r.bar.style.width = (r.score / 5 * 8) + 'rem';
         r.tr.classList.toggle('lead', i === 0);
         tbody.appendChild(r.tr);
       });
-      if (announce) status.textContent = sorted[0].name + ' leads with ' + sorted[0].score.toFixed(2) + ' out of 5.';
+      if (announce) status.textContent = 'Leader: ' + sorted[0].name + ', ' + sorted[0].score.toFixed(2);
       const raw = sliders.map(i => Number(i.value)).join(',');
       presetBtns.forEach(b => b.setAttribute('aria-pressed', String(presets[b.dataset.preset].join(',') === raw)));
     }
@@ -125,7 +125,6 @@
     const inner = svg.querySelector('#pipe-inner');
     const water = svg.querySelector('#pipe-water');
     const rings = svg.querySelectorAll('.seep-ring');
-    const dimEnd = svg.querySelector('#dim-end');
     const wallLabel = svg.querySelector('#wall-label');
     const odLabel = svg.querySelector('#od-label');
     const f = id => document.getElementById(id);
@@ -136,15 +135,14 @@
       inner.setAttribute('cy', cy);
       water.setAttribute('transform', 'translate(0 ' + (cy - 379.5) + ')');
       rings.forEach(r => { r.setAttribute('cy', cy); r.setAttribute('r', R + 2); });
-      dimEnd.setAttribute('y2', ground + 300);
-      wallLabel.textContent = 'wall ' + t;
-      odLabel.textContent = 'outside ' + w.od;
+      wallLabel.textContent = 'WALL ' + t;
+      odLabel.textContent = 'OUTSIDE ' + w.od;
       f('ro-od').textContent = w.od;
       f('ro-cap').textContent = w.cap.toFixed(2);
       f('ro-person').textContent = w.person.toFixed(1) + '×';
       const weak = f('ro-weak');
       weak.textContent = w.weak.toFixed(1) + '×';
-      weak.className = w.weak >= 1 ? 'ok' : 'fail';
+      weak.className = w.weak >= 1 ? 'ok' : 'no';
       f('ro-weak-note').textContent = w.weak >= 1 ? 'holds' : 'cracks';
       segBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.wall) === Number(t))));
     }
