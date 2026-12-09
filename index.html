@@ -65,7 +65,7 @@
       </article>
       <article class="ver">
         <div><div class="ver__id">V2</div><span class="ver__date">Jan 26 · sketch_jan26d</span></div>
-        <div>
+        <div class="ver__body ver__body--media">
           <h3>Turn volts into amps</h3>
           <p>The sensor outputs a voltage centred on 2.5 V that shifts by 0.185 V per amp. The Arduino reads it as a number from 0 to 1023, so the code converts that number to volts, then volts to amps, every half second.</p>
 <pre class="code"><span class="add"><b class="k">float</b> sensitivity = <b class="n">0.185</b>;   <b class="c">// ACS712-5A</b></span><span class="add"><b class="k">float</b> zeroCurrentVoltage = <b class="n">2.5</b>;</span><span> </span><span class="add"><b class="k">int</b> rawValue = analogRead(sensorPin);</span><span class="add"><b class="k">float</b> voltage = rawValue * (<b class="n">5.0</b> / <b class="n">1023.0</b>);</span><span class="add"><b class="k">float</b> current = (voltage - zeroCurrentVoltage) / sensitivity;</span><span> </span><span class="add">lcd.print(current, <b class="n">2</b>);</span><span class="add">delay(<b class="n">500</b>);</span></pre>
@@ -85,7 +85,7 @@
       </article>
       <article class="ver">
         <div><div class="ver__id">V4</div><span class="ver__date">Jun 5</span></div>
-        <div>
+        <div class="ver__body ver__body--media">
           <h3>Now, max and a status</h3>
           <p>The last version shows the live current, the highest current it has seen, and a status word. This code is lost, so the video is the record of it.</p>
           <div class="vids">

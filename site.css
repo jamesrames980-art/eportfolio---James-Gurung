@@ -368,6 +368,11 @@ pre.code .c { color: #b3a382; display: inline; padding: 0; }
 pre.code .n { color: var(--gold-lite); display: inline; padding: 0; }
 .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 300px)); gap: 1.25rem; margin-top: 1.5rem; }
 .vids video { aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
+@media (min-width: 1280px) {
+  .ver__body--media { display: grid; grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: auto auto auto 1fr; column-gap: 2rem; align-items: start; }
+  .ver__body--media > * { grid-column: 1; }
+  .ver__body--media > .vids { grid-column: 2; grid-row: 1 / -1; display: block; margin-top: .3rem; }
+}
 
 /* reflection */
 .screen { position: relative; aspect-ratio: 16 / 9; max-width: 1100px; background: var(--ink); display: grid; place-items: center; color: var(--paper); }
