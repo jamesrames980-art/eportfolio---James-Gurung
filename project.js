@@ -224,4 +224,19 @@
       });
     });
   }
+
+  /* ---------- implementation timeline (FIG 24): bars grow in schedule order ---------- */
+  // --s is each bar's start as a fraction of the year, so the plan draws left to right
+  [['.chart-scroll--gantt svg', 300, 540], ['.chart--gantt-n', 0, 300]].forEach(([q, x0, span]) => {
+    const svg = document.querySelector(q);
+    if (!svg) return;
+    svg.querySelectorAll('rect[rx="2"]').forEach(r => {
+      if (r.getAttribute('height') === '12') return; // legend swatches
+      const s = Math.max(0, Math.min(1, (parseFloat(r.getAttribute('x')) - x0) / span)).toFixed(3);
+      r.classList.add('gbar');
+      r.style.setProperty('--s', s);
+      const t = r.nextElementSibling;
+      if (t && t.tagName.toLowerCase() === 'text') { t.classList.add('gdur'); t.style.setProperty('--s', s); }
+    });
+  });
 })();

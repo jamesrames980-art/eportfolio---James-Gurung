@@ -339,6 +339,13 @@ figure { margin: 0; }
   .js .alarm.rv.in .c .rid { animation: drop .6s var(--ease) backwards; animation-delay: calc(var(--k, 0) * 70ms + .95s); }
 }
 @keyframes heat { from { opacity: 0; transform: scale(.7); } }
+/* FIG 24: timeline bars grow from their start date, in schedule order, then show their length */
+@media (prefers-reduced-motion: no-preference) {
+  .js .frame.rv .gbar { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; }
+  .js .frame.rv.in .gbar { transform: none; transition: transform .75s var(--ease) calc(var(--s, 0) * 1.2s + .35s); }
+  .js .frame.rv .gdur { opacity: 0; }
+  .js .frame.rv.in .gdur { opacity: 1; transition: opacity .45s var(--ease) calc(var(--s, 0) * 1.2s + .9s); }
+}
 @keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
 .mitig { list-style: none; margin: 0; padding: 0; }
 .mitig li { display: grid; grid-template-columns: 3rem 1fr; gap: .9rem; padding: 1rem .6rem; margin-inline: -.6rem; border-top: 1px solid var(--sand); }
