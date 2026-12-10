@@ -68,6 +68,7 @@
         <div class="ver__body ver__body--media">
           <h3>Turn volts into amps</h3>
           <p>The sensor outputs a voltage centred on 2.5&nbsp;V that shifts by 0.185&nbsp;V per amp. The Arduino reads it as a number from 0 to 1023, so the code converts that number to volts, then volts to amps, every half second.</p>
+<p class="code__key"><i aria-hidden="true"></i>New since V1</p>
 <pre class="code"><span class="add"><b class="k">float</b> sensitivity = <b class="n">0.185</b>;   <b class="c">// ACS712-5A</b></span><span class="add"><b class="k">float</b> zeroCurrentVoltage = <b class="n">2.5</b>;</span><span> </span><span class="add"><b class="k">int</b> rawValue = analogRead(sensorPin);</span><span class="add"><b class="k">float</b> voltage = rawValue * (<b class="n">5.0</b> / <b class="n">1023.0</b>);</span><span class="add"><b class="k">float</b> current = (voltage - zeroCurrentVoltage) / sensitivity;</span><span> </span><span class="add">lcd.print(current, <b class="n">2</b>);</span><span class="add">delay(<b class="n">500</b>);</span></pre>
           <div class="vids">
             <figure class="frame"><video src="monitor-noise.mp4" poster="monitor-noise.jpg" muted loop playsinline controls preload="none" aria-label="LCD reading jumping between small values"></video><figcaption><b>FIG 01</b>Jan 28: the reading jumped between −0.04 and 0.07&nbsp;A from one moment to the next.</figcaption></figure>
@@ -79,6 +80,7 @@
         <div>
           <h3>Ignore the noise</h3>
           <p>I re-measured the sensor's resting voltage as 2.48&nbsp;V instead of 2.5&nbsp;V, and added a dead band: any reading smaller than 0.30&nbsp;A shows as zero. The circles are my own notes on the change.</p>
+<p class="code__key"><i aria-hidden="true"></i>New or changed since V2</p>
 <pre class="code"><span class="add"><b class="k">float</b> zeroCurrentVoltage = <b class="n">2.48</b>;</span><span class="add"><b class="k">float</b> noiseThreshold = <b class="n">0.30</b>;  <b class="c">// amps</b></span><span class="add"><b class="k">const int</b> samples = <b class="n">50</b>;</span><span> </span><span class="add"><b class="k">if</b> (abs(current) &lt; noiseThreshold) {</span><span class="add">  current = <b class="n">0</b>;</span><span class="add">}</span></pre>
           <figure class="frame wide" style="max-width:560px"><img src="monitor-code-threshold.jpg" alt="Screenshot of the Arduino code with the noise threshold line and the if statement circled by hand" width="900" height="692" loading="lazy"><figcaption><b>FIG 02</b>The V3 sketch in the Arduino IDE, with my circles around the two changes.</figcaption></figure>
         </div>
