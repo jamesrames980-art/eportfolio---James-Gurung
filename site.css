@@ -211,6 +211,9 @@ figure { margin: 0; }
 .fader label { display: block; font-weight: 700; font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: #d6c8a8; }
 .fader output { display: block; font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--gold-lite); margin: .35rem 0 .55rem; font-variant-numeric: tabular-nums; }
 .fader input { width: 100%; accent-color: var(--gold); height: 28px; margin: 0; }
+/* the faders sit on the black band, where the dark-gold focus ring measured 2.9:1; light gold reads at 10:1, and the focused fader's label lifts to match */
+.faders :focus-visible { outline-color: var(--gold-lite); outline-offset: 4px; }
+.fader:has(:focus-visible) label { color: var(--paper); }
 @media (max-width: 900px) { .faders { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fader { border-bottom: 1px solid #3a3328; } }
 .matrix__bar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; padding: .9rem 1rem; border-bottom: 1px solid var(--sand); }
 .btn { font-family: var(--text); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1.5px solid var(--ink); padding: .6rem 1rem; cursor: pointer; transition: background-color .2s, color .2s; }
