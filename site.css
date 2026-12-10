@@ -420,6 +420,14 @@ pre.code .add { background: rgba(195,154,58,.16); box-shadow: inset 3px 0 0 var(
 pre.code .k { color: #e8a87c; display: inline; padding: 0; }
 pre.code .c { color: #b3a382; display: inline; padding: 0; }
 pre.code .n { color: var(--gold-lite); display: inline; padding: 0; }
+/* V4: what each part of the final screen means, set in the LCD's own blue */
+.screenmap { margin: 1.5rem 0 0; border-top: 3px solid var(--ink); max-width: 34rem; }
+.screenmap > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: center; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--sand); }
+.screenmap dt { justify-self: start; background: #2457d1; box-shadow: inset 0 0 12px rgba(0,0,0,.3); color: #f2f6ff; font-family: var(--mono); font-weight: 700; font-size: 1rem; letter-spacing: .12em; line-height: 1; padding: .5rem .65rem; white-space: pre; }
+.screenmap dd { margin: 0; font-weight: 700; font-size: .74rem; text-transform: uppercase; letter-spacing: .14em; color: var(--ink); }
+.screenmap__src { margin: .6rem 0 0; font-size: .8rem; color: var(--ink-2); }
+@media (min-width: 1280px) { .screenmap { margin-top: 2rem; } .screenmap > div { padding: 1rem 0; } .screenmap dt { font-size: 1.1rem; } }
+@media (max-width: 420px) { .screenmap > div { grid-template-columns: 8.4rem minmax(0, 1fr); gap: .75rem; } .screenmap dt { font-size: .9rem; letter-spacing: .08em; } }
 .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 300px)); gap: 1.25rem; margin-top: 1.5rem; }
 .vids video { aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
 @media (min-width: 1280px) {

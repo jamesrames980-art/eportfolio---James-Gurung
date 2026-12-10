@@ -74,7 +74,7 @@
 
   /* scroll reveals */
   const sel = ['.sheet__head', '.sheet__body > .lede', '.frame', '.stake', '.stat', '.roles li', '.reqs li', '.flow li', '.ver', '.mitig li',
-    '.gauges > div', '.matrix', '.ideas', '.chapters li', '.need', '.lcd-wrap', '.circuit', '.mission li', '.spec', '.ttable', '.alarm', '.screen'].join(',');
+    '.gauges > div', '.screenmap > div', '.matrix', '.ideas', '.chapters li', '.need', '.lcd-wrap', '.circuit', '.mission li', '.spec', '.ttable', '.alarm', '.screen'].join(',');
   const items = Array.from(document.querySelectorAll(sel)).filter(el => !el.closest('.hero'));
   items.forEach(el => {
     const sibs = Array.from(el.parentElement.children).filter(c => c.matches(sel));
