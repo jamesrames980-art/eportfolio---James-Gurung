@@ -82,7 +82,7 @@
           <p>I re-measured the sensor's resting voltage as 2.48&nbsp;V instead of 2.5&nbsp;V, and added a dead band: any reading smaller than 0.30&nbsp;A shows as zero. The circles are my own notes on the change.</p>
 <p class="code__key"><i aria-hidden="true"></i>New or changed since V2</p>
 <pre class="code"><span class="add"><b class="k">float</b> zeroCurrentVoltage = <b class="n">2.48</b>;</span><span class="add"><b class="k">float</b> noiseThreshold = <b class="n">0.30</b>;  <b class="c">// amps</b></span><span class="add"><b class="k">const int</b> samples = <b class="n">50</b>;</span><span> </span><span class="add"><b class="k">if</b> (abs(current) &lt; noiseThreshold) {</span><span class="add">  current = <b class="n">0</b>;</span><span class="add">}</span></pre>
-          <figure class="frame wide" style="max-width:560px"><img src="monitor-code-threshold.jpg" alt="Screenshot of the Arduino code with the noise threshold line and the if statement circled by hand" width="900" height="692" loading="lazy"><figcaption><b>FIG 02</b>The V3 sketch in the Arduino IDE, with my circles around the two changes.</figcaption></figure>
+          <figure class="frame wide fig-code"><div class="chart-scroll chart-scroll--code" tabindex="0" role="region" aria-label="V3 sketch screenshot, scroll sideways on small screens"><img src="monitor-code-threshold.jpg" alt="Screenshot of the Arduino code with the noise threshold line and the if statement circled by hand" width="900" height="692" loading="lazy"></div><p class="hint chart-hint" aria-hidden="true">Scroll sideways for the full sketch&nbsp;→</p><figcaption><b>FIG 02</b>The V3 sketch in the Arduino IDE, with my circles around the two changes.</figcaption></figure>
         </div>
       </article>
       <article class="ver">
@@ -160,7 +160,7 @@
 <g class="part" data-part="C2" tabindex="0" role="button" aria-pressed="false" aria-label="C2, 220 microfarad output capacitor"><rect class="hit" x="618" y="125" width="122" height="40" rx="4"/></g>
 <g class="part" data-part="J2" tabindex="0" role="button" aria-pressed="false" aria-label="J2, 5 volt output"><rect class="hit" x="776" y="70" width="80" height="96" rx="4"/></g>
 </svg></div>
-      <p class="hint chart-hint" aria-hidden="true">Scroll sideways for the full schematic →</p>
+      <p class="hint chart-hint" aria-hidden="true">Scroll sideways for the full schematic&nbsp;→</p>
       <div class="circuit-read" id="ckt-read" aria-live="polite"></div>
       <figcaption class="mcap" style="padding:.9rem 0 0"><b>FIG 04</b>My schematic, redrawn. Gold dots trace the current path from input to output. Part values are from my KiCad file.</figcaption>
     </figure>
@@ -171,7 +171,7 @@
       <div class="spec"><b data-count>40 V</b><span>Maximum input</span></div>
     </div>
     <p class="mcite">Ratings from the Texas Instruments LM2596 datasheet.</p>
-    <figure class="frame wide"><div class="chart-scroll chart-scroll--kicad" tabindex="0" role="region" aria-label="Original KiCad schematic, scroll sideways on small screens"><img src="aero-schematic-kicad.png" alt="KiCad schematic: J1 DC input, C1 470 microfarad, U1 LM2596T-5, D1 Schottky, L1 68 microhenry, C2 220 microfarad, J2 output socket" width="960" height="270" loading="lazy"></div><p class="hint chart-hint" aria-hidden="true">Scroll sideways for the full schematic →</p><figcaption><b>FIG 05</b>The original schematic in KiCad.</figcaption></figure>
+    <figure class="frame wide"><div class="chart-scroll chart-scroll--kicad" tabindex="0" role="region" aria-label="Original KiCad schematic, scroll sideways on small screens"><img src="aero-schematic-kicad.png" alt="KiCad schematic: J1 DC input, C1 470 microfarad, U1 LM2596T-5, D1 Schottky, L1 68 microhenry, C2 220 microfarad, J2 output socket" width="960" height="270" loading="lazy"></div><p class="hint chart-hint" aria-hidden="true">Scroll sideways for the full schematic&nbsp;→</p><figcaption><b>FIG 05</b>The original schematic in KiCad.</figcaption></figure>
   </div>
 </section>
 <section class="sheet" id="skills" aria-labelledby="h-a2">

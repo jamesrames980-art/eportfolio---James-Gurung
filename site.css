@@ -519,12 +519,15 @@ pre.code .n { color: var(--gold-lite); display: inline; padding: 0; }
 .hero { overflow: hidden; }
 .matrix { overflow-x: auto; } @media (max-width: 640px) { .mtable th, .mtable td { padding: .65rem .5rem; } }
 
+/* FIG 02 code screenshot: large enough that the code reads at its own size */
+.fig-code { max-width: 820px; }
 /* wide charts: scroll sideways on phones so their labels stay readable */
 .chart-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: var(--gold) var(--sand); }
 .chart-hint { display: none; margin: .75rem 0 0; }
 @media (max-width: 700px) {
   .chart-scroll .chart { min-width: 660px; }
   .chart-scroll--kicad img { min-width: 860px; }
+  .chart-scroll--code img { min-width: 640px; }
   .chart-scroll { padding-bottom: .5rem; }
   .chart-hint { display: block; }
 }
