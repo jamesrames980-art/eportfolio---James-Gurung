@@ -623,3 +623,37 @@ html.viewer-open { overflow: hidden; }
 }
 @keyframes viewer-in { from { opacity: 0; transform: translateY(14px) scale(.985); } }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* Print and save as PDF: reveals only fire on scroll, so without this a printed page came out mostly blank.
+   Show every animated element in its final state, drop the screen-only chrome, and keep figures whole. */
+@media print {
+  @page { margin: 12mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body, .hero { background: #fff; }
+  main { margin-left: 0 !important; }
+  .rail, .skip, .contours, .hint, .strip-nav, .zoom__mark, .viewer { display: none !important; }
+  .hero { min-height: 0; }
+  .sheet { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+
+  .js .rv, .js .alarm.rv .c, .js .alarm.rv .c .rid, .js .frame.rv .gdur { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+  .js .sheet__head.rv .sheet__no { clip-path: none !important; transition: none !important; }
+  .js .frame.rv .gbar { transform: none !important; transition: none !important; }
+  .js .screen.rv::before { opacity: .55 !important; transform: none !important; transition: none !important; }
+  .js .screen.rv .screen__mark circle { stroke-dashoffset: 0 !important; transition: none !important; }
+  .js .screen.rv .screen__mark path { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hero h1 .ch { transform: none !important; animation: none !important; }
+  .draw { stroke-dashoffset: 0 !important; animation: none !important; }
+  .draw-wait .fadein { opacity: 1 !important; animation: none !important; }
+  .draw-wait .seep { opacity: .4 !important; animation: none !important; }
+
+  /* sideways strips and scroll boxes print in full instead of cut off at the page edge */
+  .strip { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); grid-auto-columns: auto; overflow: visible; scroll-snap-type: none; }
+  .chart-scroll, .stake-scroll { overflow: visible !important; }
+  .chart-scroll .chart, .chart-scroll img, .stake-scroll svg { min-width: 0 !important; }
+
+  figure, .frame, .stake, .matrix, .circuit, .lcd-wrap, .stat, .ver, .roles li, .mitig li, .chapters li, tr, pre { break-inside: avoid; }
+  h2, h3, .sheet__head { break-after: avoid; }
+
+  /* printed sources keep their address */
+  #sources a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; word-break: break-all; }
+}
