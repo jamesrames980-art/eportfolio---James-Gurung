@@ -1,9 +1,9 @@
 /* James Gurung ePortfolio: paper, ink and gold */
 
-@font-face { font-family: "Anton"; src: url("anton.woff") format("woff"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("dmsans.woff") format("woff"); font-weight: 100 1000; font-display: swap; }
-@font-face { font-family: "Anonymous Pro"; src: url("anon-400.woff") format("woff"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Anonymous Pro"; src: url("anon-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Anton"; src: url("anton.woff2") format("woff2"), url("anton.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("dmsans.woff2") format("woff2"), url("dmsans.woff") format("woff"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "Anonymous Pro"; src: url("anon-400.woff2") format("woff2"), url("anon-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Anonymous Pro"; src: url("anon-700.woff2") format("woff2"), url("anon-700.woff") format("woff"); font-weight: 700; font-display: swap; }
 
 :root {
   --paper: #f5f0e6;
