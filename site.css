@@ -320,7 +320,12 @@ figure { margin: 0; }
 .alarm .ax { display: grid; place-items: center; color: var(--ink-2); font-weight: 700; font-size: .85rem; }
 .rid { background: var(--ink); color: var(--paper); font-weight: 700; font-size: .78rem; letter-spacing: .04em; padding: .12rem .4rem; }
 .z4 .rid { background: var(--paper); color: var(--ink); }
-.axcap { display: flex; justify-content: space-between; font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; color: var(--ink-2); margin-top: .6rem; padding-left: 2.2rem; }
+/* axis titles sit on their own axes: likelihood reads up the row numbers, severity runs under the columns */
+.riskplot { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: .35rem; }
+.riskplot .alarm { grid-column: 2; grid-row: 1; }
+.ylab, .xlab { font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; color: var(--ink-2); white-space: nowrap; }
+.ylab { grid-column: 1; grid-row: 1; writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; align-self: stretch; margin-bottom: calc(3.7rem + 4px); text-align: center; }
+.xlab { grid-column: 2; grid-row: 2; text-align: center; padding-left: calc(2rem + 4px); margin-top: -.8rem; }
 .alarm .rid { transition: transform .3s var(--ease), opacity .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease); }
 .alarm.pick .rid { opacity: .3; }
 .alarm.pick .rid.on { opacity: 1; background: var(--gold); color: var(--ink); box-shadow: 0 0 0 2px var(--ink); transform: scale(1.12); }

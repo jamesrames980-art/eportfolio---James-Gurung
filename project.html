@@ -514,6 +514,8 @@
     <p>I wrote the risk assessment for Report 4. We rated nine risks by likelihood and severity over the system's 5-year life, then planned a response for every high and extreme one.</p>
     <div class="risk">
       <figure>
+        <div class="riskplot">
+        <span class="ylab" aria-hidden="true">Likelihood →</span>
         <div class="alarm" role="img" aria-label="Risk matrix. Extreme: R2 freezing and R4 drought at likelihood 4, severity 4. High: R1 cracking and R7 adoption at likelihood 3, severity 4, and R3 worker injury at likelihood 2, severity 5. Moderate: R5, R6, R8 at 3 by 3, and R9 at 3 by 2.">
           <div class="ax">5</div><div class="c z2"></div><div class="c z3"></div><div class="c z4"></div><div class="c z4"></div><div class="c z4"></div>
           <div class="ax">4</div><div class="c z1"></div><div class="c z2"></div><div class="c z3"></div><div class="c z4 hot"><span class="rid">R2</span><span class="rid">R4</span></div><div class="c z4"></div>
@@ -522,7 +524,8 @@
           <div class="ax">1</div><div class="c z1"></div><div class="c z1"></div><div class="c z1"></div><div class="c z1"></div><div class="c z2"></div>
           <div></div><div class="ax">1</div><div class="ax">2</div><div class="ax">3</div><div class="ax">4</div><div class="ax">5</div>
         </div>
-        <div class="axcap"><span>↑ Likelihood</span><span>Severity →</span></div>
+        <span class="xlab" aria-hidden="true">Severity →</span>
+        </div>
         <figcaption class="mcap" style="padding:1rem 0 0"><b>FIG 23</b>Risk matrix, Report 4, Figure 8. Score = likelihood × severity. Dark red is extreme, orange high, yellow moderate, pale low.</figcaption>
       </figure>
       <ul class="mitig">
