@@ -48,7 +48,7 @@
       </figure>
       <dl class="gauges">
         <div><dt>Board</dt><dd style="font-size:1.9rem">Uno</dd></div>
-        <div><dt>Sensor</dt><dd style="font-size:1.9rem">ACS712<small>5 A</small></dd></div>
+        <div><dt>Sensor</dt><dd style="font-size:1.9rem">ACS712<small>5&nbsp;A</small></dd></div>
         <div><dt>Sensitivity</dt><dd>185<small>mV per A</small></dd></div>
         <div><dt>Display</dt><dd style="font-size:1.9rem">16×2<small>I2C, 0x27</small></dd></div>
       </dl>
@@ -67,10 +67,10 @@
         <div><div class="ver__id">V2</div><span class="ver__date">Jan 26 · sketch_jan26d</span></div>
         <div class="ver__body ver__body--media">
           <h3>Turn volts into amps</h3>
-          <p>The sensor outputs a voltage centred on 2.5 V that shifts by 0.185 V per amp. The Arduino reads it as a number from 0 to 1023, so the code converts that number to volts, then volts to amps, every half second.</p>
+          <p>The sensor outputs a voltage centred on 2.5&nbsp;V that shifts by 0.185&nbsp;V per amp. The Arduino reads it as a number from 0 to 1023, so the code converts that number to volts, then volts to amps, every half second.</p>
 <pre class="code"><span class="add"><b class="k">float</b> sensitivity = <b class="n">0.185</b>;   <b class="c">// ACS712-5A</b></span><span class="add"><b class="k">float</b> zeroCurrentVoltage = <b class="n">2.5</b>;</span><span> </span><span class="add"><b class="k">int</b> rawValue = analogRead(sensorPin);</span><span class="add"><b class="k">float</b> voltage = rawValue * (<b class="n">5.0</b> / <b class="n">1023.0</b>);</span><span class="add"><b class="k">float</b> current = (voltage - zeroCurrentVoltage) / sensitivity;</span><span> </span><span class="add">lcd.print(current, <b class="n">2</b>);</span><span class="add">delay(<b class="n">500</b>);</span></pre>
           <div class="vids">
-            <figure class="frame"><video src="monitor-noise.mp4" poster="monitor-noise.jpg" muted loop playsinline controls preload="none" aria-label="LCD reading jumping between small values"></video><figcaption><b>FIG 01</b>Jan 28: the reading jumped between −0.04 and 0.07 A from one moment to the next.</figcaption></figure>
+            <figure class="frame"><video src="monitor-noise.mp4" poster="monitor-noise.jpg" muted loop playsinline controls preload="none" aria-label="LCD reading jumping between small values"></video><figcaption><b>FIG 01</b>Jan 28: the reading jumped between −0.04 and 0.07&nbsp;A from one moment to the next.</figcaption></figure>
           </div>
         </div>
       </article>
@@ -78,7 +78,7 @@
         <div><div class="ver__id">V3</div><span class="ver__date">Jan 27 · sketch_jan27a</span></div>
         <div>
           <h3>Ignore the noise</h3>
-          <p>I re-measured the sensor's resting voltage as 2.48 V instead of 2.5 V, and added a dead band: any reading smaller than 0.30 A shows as zero. The circles are my own notes on the change.</p>
+          <p>I re-measured the sensor's resting voltage as 2.48&nbsp;V instead of 2.5&nbsp;V, and added a dead band: any reading smaller than 0.30&nbsp;A shows as zero. The circles are my own notes on the change.</p>
 <pre class="code"><span class="add"><b class="k">float</b> zeroCurrentVoltage = <b class="n">2.48</b>;</span><span class="add"><b class="k">float</b> noiseThreshold = <b class="n">0.30</b>;  <b class="c">// amps</b></span><span class="add"><b class="k">const int</b> samples = <b class="n">50</b>;</span><span> </span><span class="add"><b class="k">if</b> (abs(current) &lt; noiseThreshold) {</span><span class="add">  current = <b class="n">0</b>;</span><span class="add">}</span></pre>
           <figure class="frame wide" style="max-width:560px"><img src="monitor-code-threshold.jpg" alt="Screenshot of the Arduino code with the noise threshold line and the if statement circled by hand" width="900" height="692" loading="lazy"><figcaption><b>FIG 02</b>The V3 sketch in the Arduino IDE, with my circles around the two changes.</figcaption></figure>
         </div>
@@ -89,7 +89,7 @@
           <h3>Now, max and a status</h3>
           <p>The last version shows the live current, the highest current it has seen, and a status word. This code is lost, so the video is the record of it.</p>
           <div class="vids">
-            <figure class="frame"><video src="monitor-final.mp4" poster="monitor-final.jpg" muted loop playsinline controls preload="none" aria-label="LCD showing Now, Max and SAFE"></video><figcaption><b>FIG 03</b>Jun 5: the display reads Now 0.36 A, Max 0.46 A, SAFE.</figcaption></figure>
+            <figure class="frame"><video src="monitor-final.mp4" poster="monitor-final.jpg" muted loop playsinline controls preload="none" aria-label="LCD showing Now, Max and SAFE"></video><figcaption><b>FIG 03</b>Jun 5: the display reads Now 0.36&nbsp;A, Max 0.46&nbsp;A, SAFE.</figcaption></figure>
           </div>
         </div>
       </article>
@@ -100,18 +100,18 @@
 <section class="sheet" id="aero" aria-labelledby="h-aero">
   <div class="sheet__head"><div class="sheet__no" aria-hidden="true">02</div><div><h2 id="h-aero">Power for a competition drone</h2></div></div>
   <div class="sheet__body">
-    <p class="lede">On my aerospace design team, I designed the 5 V power supply circuit for the drone we were building for the Aerial Evolution Association of Canada 2027 Student UAS Competition.</p>
+    <p class="lede">On my aerospace design team, I designed the 5&nbsp;V power supply circuit for the drone we were building for the Aerial Evolution Association of Canada 2027 Student UAS Competition.</p>
     <p>The competition asks student teams to act as bidders for a wildlife conservation client. Each team designs an uncrewed aircraft that surveys a herd of deer decoys, reads the codes on their ear tags, then tags, tracks and samples them. It flies at the Medicine Hat RC'ers Club in Alberta from May 14 to 16, 2027.</p>
     <ul class="mission">
       <li><b data-count>15 kg</b><span>Maximum takeoff weight, payload included</span></li>
       <li><b data-count>100 m</b><span>Altitude limit above ground</span></li>
-      <li><b>3 to 5 km</b><span>Length of the survey course</span></li>
+      <li><b>3 to 5&nbsp;km</b><span>Length of the survey course</span></li>
       <li><b>Electric</b><span>Only electric propulsion allowed, with a flight termination system</span></li>
     </ul>
     <p class="mcite">Source: AEAC 2027 Student Competition Concept of Operations, v1.0, September 8, 2026.</p>
 
     <h3>The circuit</h3>
-    <p>A drone carries electronics that need a steady 5 V, and the supply voltage is higher than that. My circuit steps it down with an LM2596 switching regulator, built around the four parts the chip needs: an input capacitor, an inductor, a catch diode and an output capacitor. Select any part to see what it does.</p>
+    <p>A drone carries electronics that need a steady 5&nbsp;V, and the supply voltage is higher than that. My circuit steps it down with an LM2596 switching regulator, built around the four parts the chip needs: an input capacitor, an inductor, a catch diode and an output capacitor. Select any part to see what it does.</p>
     <figure class="circuit">
       <div class="circuit-scroll"><svg viewBox="0 0 860 260" role="group" aria-labelledby="ckt-t" aria-describedby="ckt-d" id="ckt">
 <title id="ckt-t">James's 5 V step-down regulator schematic, redrawn</title>
@@ -176,7 +176,7 @@
   <div class="sheet__head"><div class="sheet__no" aria-hidden="true">03</div><div><h2 id="h-a2">What I bring to a team</h2></div></div>
   <div class="sheet__body">
     <ul class="roles">
-      <li><b>Circuits</b><span>Schematic design in KiCad, including a 5 V switching regulator for a drone.</span><a class="proof" href="#aero" aria-label="See 02, the drone power circuit">See 02<span aria-hidden="true">→</span></a></li>
+      <li><b>Circuits</b><span>Schematic design in KiCad, including a 5&nbsp;V switching regulator for a drone.</span><a class="proof" href="#aero" aria-label="See 02, the drone power circuit">See 02<span aria-hidden="true">→</span></a></li>
       <li><b>Hardware</b><span>Wiring an Arduino Uno to a current sensor and an I2C display on a breadboard.</span><a class="proof" href="#v1" aria-label="See V1, version 1 of the current monitor">See V1<span aria-hidden="true">→</span></a></li>
       <li><b>Code</b><span>Arduino C++: reading analog inputs, converting them to real units, and printing to an LCD and the serial monitor for debugging.</span><a class="proof" href="#v2" aria-label="See V2, version 2 of the current monitor">See V2<span aria-hidden="true">→</span></a></li>
       <li><b>Debugging</b><span>Tracing a jumpy reading to sensor noise, re-measuring the zero point, and filtering it out with a dead band.</span><a class="proof" href="#v3" aria-label="See V3, version 3 of the current monitor">See V3<span aria-hidden="true">→</span></a></li>
