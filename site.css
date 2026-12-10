@@ -250,6 +250,18 @@ figure { margin: 0; }
 .ttable { border-collapse: collapse; width: 100%; margin-top: 1.25rem; font-size: 1rem; }
 .ttable th, .ttable td { text-align: left; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--sand); vertical-align: top; }
 .ttable thead th { font-weight: 700; font-size: .72rem; letter-spacing: .14em; color: var(--ink-2); text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+.ttable tbody th[scope="row"] { font-weight: 600; }
+/* Phones: each tested idea becomes a short block. The idea name leads, then the assumption and the finding each sit under their column label. Roles in the markup keep the table semantics. */
+@media (max-width: 640px) {
+  .ttable--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .ttable--stack, .ttable--stack tbody { display: block; }
+  .ttable--stack tbody { border-top: 2px solid var(--ink); }
+  .ttable--stack tr { display: block; padding: .85rem 0 .95rem; border-bottom: 1px solid var(--sand); }
+  .ttable--stack th, .ttable--stack td { display: block; padding: 0; border: 0; }
+  .ttable--stack tbody th[scope="row"] { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .ttable--stack td { margin-top: .6rem; }
+  .ttable--stack td::before { content: attr(data-label); content: attr(data-label) / ""; display: block; margin-bottom: .15rem; font-weight: 700; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+}
 .ok { color: var(--gold-ink); font-weight: 700; }
 .no { color: var(--red); font-weight: 700; }
 
