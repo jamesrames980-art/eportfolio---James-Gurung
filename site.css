@@ -340,10 +340,18 @@ figure { margin: 0; }
 .shift { display: block; font-weight: 700; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin-top: .3rem; }
 
 .roles { list-style: none; padding: 0; margin: 1.5rem 0 0; max-width: 980px; }
-.roles li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.25rem; padding: 1rem 0; border-top: 1px solid var(--sand); }
+.roles li { display: grid; grid-template-columns: 8.5rem 1fr auto; gap: 1.25rem; padding: 1rem 0; border-top: 1px solid var(--sand); }
+.roles .proof { align-self: start; justify-self: start; margin-top: .2rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--gold-ink); text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: .1rem; }
+.roles .proof span { display: inline-block; margin-left: .4em; transition: transform .3s var(--ease); }
+.roles .proof:hover { color: var(--ink); }
+.roles .proof:hover span, .roles .proof:focus-visible span { transform: translateX(3px); }
+.ver { scroll-margin-top: 1rem; }
+.ver:target .ver__id { animation: ver-arrive 1.6s var(--ease) .6s both; }
+@keyframes ver-arrive { 0% { color: var(--ink); transform: translateX(-6px); } 100% { color: #9a7420; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .roles .proof span { transition: none; } .ver:target .ver__id { animation: none; } }
 .roles li:last-child { border-bottom: 1px solid var(--sand); }
 .roles b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.3rem; color: var(--gold-ink); letter-spacing: .03em; }
-@media (max-width: 560px) { .roles li { grid-template-columns: 1fr; gap: .25rem; } }
+@media (max-width: 560px) { .roles li { grid-template-columns: 1fr; gap: .25rem; } .roles .proof { margin-top: .35rem; } }
 
 .ends { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
 .go { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-family: var(--display); text-transform: uppercase; font-size: 1.35rem; letter-spacing: .03em; color: var(--paper); background: var(--ink); padding: .85rem 1.45rem; transition: background-color .2s, color .2s; }

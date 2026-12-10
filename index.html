@@ -55,7 +55,7 @@
     </div>
 
     <div class="versions">
-      <article class="ver">
+      <article class="ver" id="v1">
         <div><div class="ver__id">V1</div><span class="ver__date">Jan 19 · sketch_jan19b</span></div>
         <div>
           <h3>Prove the screen works</h3>
@@ -63,7 +63,7 @@
 <pre class="code"><span><b class="k">LiquidCrystal_I2C</b> lcd(<b class="n">0x27</b>, <b class="n">16</b>, <b class="n">2</b>);</span><span> </span><span>lcd.setCursor(<b class="n">0</b>, <b class="n">0</b>);</span><span>lcd.print(<b class="n">"Hello!"</b>);</span><span>lcd.setCursor(<b class="n">0</b>, <b class="n">1</b>);</span><span>lcd.print(<b class="n">"LCD Works"</b>);</span></pre>
         </div>
       </article>
-      <article class="ver">
+      <article class="ver" id="v2">
         <div><div class="ver__id">V2</div><span class="ver__date">Jan 26 · sketch_jan26d</span></div>
         <div class="ver__body ver__body--media">
           <h3>Turn volts into amps</h3>
@@ -74,7 +74,7 @@
           </div>
         </div>
       </article>
-      <article class="ver">
+      <article class="ver" id="v3">
         <div><div class="ver__id">V3</div><span class="ver__date">Jan 27 · sketch_jan27a</span></div>
         <div>
           <h3>Ignore the noise</h3>
@@ -176,10 +176,10 @@
   <div class="sheet__head"><div class="sheet__no" aria-hidden="true">03</div><div><h2 id="h-a2">What I bring to a team</h2></div></div>
   <div class="sheet__body">
     <ul class="roles">
-      <li><b>Circuits</b><span>Schematic design in KiCad, including a 5 V switching regulator for a drone.</span></li>
-      <li><b>Hardware</b><span>Wiring an Arduino Uno to a current sensor and an I2C display on a breadboard.</span></li>
-      <li><b>Code</b><span>Arduino C++: reading analog inputs, converting them to real units, and printing to an LCD and the serial monitor for debugging.</span></li>
-      <li><b>Debugging</b><span>Tracing a jumpy reading to sensor noise, re-measuring the zero point, and filtering it out with a dead band.</span></li>
+      <li><b>Circuits</b><span>Schematic design in KiCad, including a 5 V switching regulator for a drone.</span><a class="proof" href="#aero" aria-label="See 02, the drone power circuit">See 02<span aria-hidden="true">→</span></a></li>
+      <li><b>Hardware</b><span>Wiring an Arduino Uno to a current sensor and an I2C display on a breadboard.</span><a class="proof" href="#v1" aria-label="See V1, version 1 of the current monitor">See V1<span aria-hidden="true">→</span></a></li>
+      <li><b>Code</b><span>Arduino C++: reading analog inputs, converting them to real units, and printing to an LCD and the serial monitor for debugging.</span><a class="proof" href="#v2" aria-label="See V2, version 2 of the current monitor">See V2<span aria-hidden="true">→</span></a></li>
+      <li><b>Debugging</b><span>Tracing a jumpy reading to sensor noise, re-measuring the zero point, and filtering it out with a dead band.</span><a class="proof" href="#v3" aria-label="See V3, version 3 of the current monitor">See V3<span aria-hidden="true">→</span></a></li>
       <li><b>Tools</b><span>KiCad, Arduino IDE and Excel.</span></li>
       <li><b>People</b><span>Coaching soccer: explaining the same plan to players and to their parents in two very different ways.</span></li>
     </ul>
