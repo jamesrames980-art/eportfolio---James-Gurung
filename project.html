@@ -9,6 +9,8 @@
 <link rel="preload" href="anton.woff" as="font" type="font/woff" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
+<!-- hide schematic strokes only once scripts can draw them; if draw.js never runs, they show by page load -->
+<script>(function(d){d.classList.add('draw-wait');addEventListener('load',function(){if(!d.classList.contains('draw-on'))d.classList.remove('draw-wait')})})(document.documentElement);</script>
 </head>
 <body>
 <a class="skip" href="#problem">Skip to the project</a>
