@@ -535,8 +535,13 @@ pre.code .n { color: var(--gold-lite); display: inline; padding: 0; }
 .stake .ttl { font-family: var(--display); font-size: 22px; letter-spacing: .08em; fill: var(--gold-ink); }
 .stake .sh { cursor: pointer; outline: none; }
 .stake .sh text { font-family: var(--text); font-size: 13.5px; paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; font-weight: 600; fill: var(--ink-2); transition: fill .2s; }
-.stake .sh:hover text, .stake .sh:focus-visible text { fill: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.stake .sh .hit { fill: transparent; stroke: transparent; stroke-width: 1.5; transition: fill .2s, stroke .2s; }
+.stake .sh:hover text, .stake .sh:focus-visible text { fill: var(--ink); }
+.stake .sh:hover .hit { fill: rgba(195,154,58,.16); }
 .stake .sh.on text { fill: var(--ink); font-weight: 800; }
+.stake .sh.on .hit { fill: rgba(195,154,58,.26); stroke: var(--gold-ink); stroke-dasharray: 4 3; }
+.stake .sh:focus-visible .hit { fill: rgba(195,154,58,.16); stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: none; }
+.stake .sh.on:focus-visible .hit { fill: rgba(195,154,58,.26); }
 .stake-read { border-top: 3px solid var(--ink); padding-top: 1rem; min-height: 9rem; }
 .stake-read b { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.05; display: block; }
 .stake-read small { display: block; font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin: .5rem 0 .75rem; }

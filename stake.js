@@ -26,6 +26,19 @@
       g.setAttribute('aria-pressed', String(on));
     });
   };
+  // A box behind each name: a larger target, and a clear mark for the selected and focused states.
+  const NS = 'http://www.w3.org/2000/svg';
+  const fit = () => groups.forEach(g => {
+    let hit = g.querySelector('.hit');
+    if (!hit) { hit = document.createElementNS(NS, 'rect'); hit.setAttribute('class', 'hit'); hit.setAttribute('rx', '3'); g.insertBefore(hit, g.firstChild); }
+    const texts = Array.from(g.querySelectorAll('text'));
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    texts.forEach(t => { const b = t.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+    if (!isFinite(x0)) return;
+    hit.setAttribute('x', (x0 - 6).toFixed(1)); hit.setAttribute('y', (y0 - 2).toFixed(1));
+    hit.setAttribute('width', (x1 - x0 + 12).toFixed(1)); hit.setAttribute('height', (y1 - y0 + 4).toFixed(1));
+  });
+  try { fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); } catch (e) { /* boxes are optional */ }
   groups.forEach(g => {
     g.setAttribute('aria-label', info[g.dataset.k][0]);
     g.addEventListener('click', () => show(g.dataset.k));
